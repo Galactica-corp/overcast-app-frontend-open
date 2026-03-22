@@ -1,6 +1,6 @@
-import { BrowserRouter, Route, Routes } from "react-router";
-import "./styles/index.css";
 import { Dev } from "./pages/dev";
+import "./styles/index.css";
+import { BrowserRouter, Route, Routes } from "react-router";
 
 export const App = () => {
   return (
