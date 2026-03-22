@@ -1,3 +1,11 @@
 @theme {
   --color-*: initial;
+
+  /* Gray */
+  --color-gray-300: #D5D7DA;
+  --color-gray-400: #A4A7AE;
+  --color-gray-600: #535862;
+
+  /* Base */
+  --color-base-white: #FFFFFF;
 }
