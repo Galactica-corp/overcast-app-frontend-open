@@ -61,7 +61,7 @@ export default defineConfig([
     },
   },
   pluginReact.configs.flat["jsx-runtime"],
-  reactHooks.configs["recommended-latest"],
+  reactHooks.configs.flat["recommended-latest"],
   reactRefresh.configs.recommended,
   {
     rules: {
@@ -86,22 +86,16 @@ export default defineConfig([
             "react",
             "type",
             ["builtin", "external"],
-            "internal-type",
             "internal",
-            ["parent-type", "sibling-type", "index-type"],
             ["parent", "sibling", "index"],
-            "object",
             "unknown",
           ],
-          customGroups: {
-            value: {
-              react: ["^react$", "^react-.+"],
-              lodash: "lodash",
+          customGroups: [
+            {
+              groupName: "react",
+              elementNamePattern: ["^react$", "^react-.+"],
             },
-            type: {
-              react: ["^react$", "^react-.+"],
-            },
-          },
+          ],
           internalPattern: [
             "^entities",
             "^features",
@@ -110,7 +104,7 @@ export default defineConfig([
             "^shared",
             "^app",
           ],
-          newlinesBetween: "always",
+          newlinesBetween: 1,
         },
       ],
     },

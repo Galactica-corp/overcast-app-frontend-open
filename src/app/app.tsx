@@ -1,4 +1,4 @@
-import { Dev } from "./pages/dev";
+import { Dev } from "../pages/dev";
 import "./styles/index.css";
 import { BrowserRouter, Route, Routes } from "react-router";
 
