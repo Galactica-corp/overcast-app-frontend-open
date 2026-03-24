@@ -3,3 +3,5 @@
 @import "tailwindcss";
 @import "./colors.css";
 @import "./fonts.css";
+
+@custom-variant dark (&:where(.dark, .dark *));

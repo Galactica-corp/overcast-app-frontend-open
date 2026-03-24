@@ -2,10 +2,14 @@
   --color-*: initial;
 
   /* Gray */
-  --color-gray-300: #D5D7DA;
-  --color-gray-400: #A4A7AE;
+  --color-gray-300: #d5d7da;
+  --color-gray-400: #a4a7ae;
   --color-gray-600: #535862;
 
   /* Base */
-  --color-base-white: #FFFFFF;
+  --color-base-white: #ffffff;
+  --color-base-black: #151414;
+
+  /* Brand */
+  --color-brand-orange: #f27451;
 }
