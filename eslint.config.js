@@ -89,11 +89,17 @@ export default defineConfig([
             "internal",
             ["parent", "sibling", "index"],
             "unknown",
+            "assets",
           ],
           customGroups: [
             {
               groupName: "react",
               elementNamePattern: ["^react$", "^react-.+"],
+            },
+            {
+              groupName: "assets",
+              elementNamePattern:
+                "\\.(png|jpg|jpeg|gif|svg|webp|ico|bmp|tiff|avif|woff|woff2|ttf|eot|mp4|webm|ogg|mp3|wav)$",
             },
           ],
           internalPattern: [
