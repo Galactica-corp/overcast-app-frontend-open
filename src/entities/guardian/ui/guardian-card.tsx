@@ -9,6 +9,8 @@ interface GuardianCardProps {
   logo: ReactNode;
   totalIssued: number;
   onGetCertificate?: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
   className?: string;
 }
 
@@ -18,10 +20,14 @@ export const GuardianCard = ({
   logo,
   totalIssued,
   onGetCertificate,
+  onMouseEnter,
+  onMouseLeave,
   className,
 }: GuardianCardProps) => {
   return (
     <div
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
       className={cn(
         "flex flex-col rounded-xl",
         "bg-[#e7dfe1] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]",
@@ -62,7 +68,7 @@ export const GuardianCard = ({
           </span>
         </div>
 
-        <Button size="md" className="px-[27px]" onClick={onGetCertificate}>
+        <Button size="md" className="px-6.75" onClick={onGetCertificate}>
           Get Certificate
         </Button>
       </div>

@@ -1,4 +1,5 @@
 import { ProofCard } from "entities/proof";
+import { Layout } from "pages/ui/layout";
 import { Page } from "pages/ui/page";
 
 const imgAvatars =
@@ -75,22 +76,24 @@ const PROOFS = [
 
 export const ProofsPage = () => {
   return (
-    <Page className="gap-6">
-      <Page.Title className="font-red-hat-display text-center text-[36px] leading-11.25 font-semibold tracking-[-0.72px] dark:text-[#e7dfe1]">
-        Demo Proofs
-      </Page.Title>
+    <Layout>
+      <Page className="gap-6">
+        <Page.Title className="font-red-hat-display text-center text-[36px] leading-11.25 font-semibold tracking-[-0.72px] dark:text-[#e7dfe1]">
+          Demo Proofs
+        </Page.Title>
 
-      <div className="flex flex-wrap gap-4.5">
-        {PROOFS.map((proof) => (
-          <ProofCard
-            key={proof.id}
-            title={proof.title}
-            subtitle={proof.subtitle}
-            avatar={proof.avatar}
-            className="flex-1"
-          />
-        ))}
-      </div>
-    </Page>
+        <div className="flex flex-wrap gap-4.5">
+          {PROOFS.map((proof) => (
+            <ProofCard
+              key={proof.id}
+              title={proof.title}
+              subtitle={proof.subtitle}
+              avatar={proof.avatar}
+              className="flex-1"
+            />
+          ))}
+        </div>
+      </Page>
+    </Layout>
   );
 };

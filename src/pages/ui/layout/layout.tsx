@@ -8,17 +8,18 @@ import { Footer } from "./footer";
 import { Header } from "./header/header";
 
 type Props = {
+  withBg?: boolean;
   className?: string;
 };
 
 export const Layout = (props: PropsWithChildren<Props>) => {
-  const { children, className } = props;
+  const { children, className, withBg = true } = props;
   const { theme } = useTheme();
 
   return (
     <div
       style={
-        theme === "dark"
+        theme === "dark" && withBg
           ? {
               backgroundImage: `url("/dark-bg.jpg")`,
             }
