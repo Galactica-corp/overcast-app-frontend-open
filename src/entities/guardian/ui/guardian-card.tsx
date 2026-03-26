@@ -29,7 +29,7 @@ export const GuardianCard = ({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className={cn(
-        "flex flex-col rounded-xl",
+        "flex cursor-pointer flex-col rounded-xl",
         "bg-[#e7dfe1] shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)]",
         "dark:bg-[#1c1b1b] dark:shadow-none",
         className
