@@ -1,4 +1,5 @@
 import type { PropsWithChildren } from "react";
+import { Outlet } from "react-router";
 
 import { useTheme } from "shared/providers/theme";
 import { cn } from "shared/utils/cn";
@@ -23,14 +24,18 @@ export const Layout = (props: PropsWithChildren<Props>) => {
             }
           : undefined
       }
-      className={cn(
-        "container mx-auto flex min-h-dvh flex-col bg-cover bg-center bg-no-repeat",
-        className
-      )}
+      className="flex min-h-dvh grow flex-col bg-cover bg-center bg-no-repeat"
     >
-      <Header />
-      {children}
-      <Footer className="mt-auto" />
+      <div
+        className={cn(
+          "container mx-auto flex max-w-7xl grow flex-col",
+          className
+        )}
+      >
+        <Header />
+        {children ?? <Outlet />}
+        <Footer className="mt-auto" />
+      </div>
     </div>
   );
 };

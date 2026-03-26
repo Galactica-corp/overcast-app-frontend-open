@@ -1,0 +1,80 @@
+import { useState } from "react";
+
+import { CertificateCard } from "entities/certificate";
+import { cn } from "shared/utils/cn";
+
+const imgMediumBg =
+  "http://localhost:3845/assets/3c216a228014ccfd6d1a9ebbca1516693e01451a.svg";
+const imgMediumLogo =
+  "http://localhost:3845/assets/772c916e2ea8b9098392dd7879228650444761a9.svg";
+
+type Tab = "active" | "expired";
+
+const CERTIFICATES = [
+  { id: "1", type: "zkKYC Certificate", name: "Medium" },
+  { id: "2", type: "zkKYC Certificate", name: "Medium" },
+  { id: "3", type: "zkKYC Certificate", name: "Medium" },
+];
+
+const MediumLogo = () => (
+  <div className="relative size-full">
+    <img
+      src={imgMediumBg}
+      alt=""
+      className="absolute inset-[6%] block size-[88%]"
+    />
+    <img
+      src={imgMediumLogo}
+      alt="Medium"
+      className="absolute inset-[26%_21%_27%_20%] block size-[59%]"
+    />
+  </div>
+);
+
+export const CertificatesPage = () => {
+  const [tab, setTab] = useState<Tab>("active");
+
+  return (
+    <section className="flex grow flex-col justify-center gap-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <h1 className="font-red-hat-display text-[36px] leading-[45px] font-semibold tracking-[-0.72px] text-[#e7dfe1]">
+          My Certificates
+        </h1>
+        <div className="font-inter flex gap-5 text-lg font-medium text-[#d5d7da]">
+          <button
+            onClick={() => setTab("active")}
+            className={cn(
+              "transition-opacity",
+              tab !== "active" && "opacity-35"
+            )}
+          >
+            Active Certificates
+          </button>
+          <button
+            onClick={() => setTab("expired")}
+            className={cn(
+              "transition-opacity",
+              tab !== "expired" && "opacity-35"
+            )}
+          >
+            Expired Certificates
+          </button>
+        </div>
+      </div>
+
+      {/* Cards */}
+      <div className="flex flex-wrap gap-4.5">
+        {CERTIFICATES.map((cert) => (
+          <CertificateCard
+            key={cert.id}
+            type={cert.type}
+            name={cert.name}
+            className="flex-1"
+            logo={<MediumLogo />}
+          />
+        ))}
+      </div>
+    </section>
+  );
+};

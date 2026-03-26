@@ -5,7 +5,7 @@ import { Nav } from "./nav";
 
 export const Header = () => {
   return (
-    <div className="flex items-center gap-5">
+    <div className="flex items-center gap-5 py-5">
       <Logo />
       <Nav />
       <Controls className="ml-auto" />
