@@ -1,3 +1,6 @@
+import { CertificateCard } from "entities/certificate";
+import { GuardianCard } from "entities/guardian";
+import { ProofCard } from "entities/proof";
 import { Layout } from "pages/ui/layout";
 import { ThemeSwitcher } from "shared/providers/theme";
 import { Button } from "shared/ui/button";
@@ -27,6 +30,67 @@ export const Dev = () => {
           options={NETWORK_OPTIONS}
           defaultValue="devnet"
           placeholder="Select network"
+        />
+        <Select
+          options={NETWORK_OPTIONS}
+          defaultValue="devnet"
+          placeholder="Select network"
+        />
+      </div>
+
+      <div className="flex flex-wrap gap-4">
+        <CertificateCard
+          type="zkKYC Certificate"
+          name="Low"
+          logo={
+            <span className="font-red-hat-display text-base-white text-xl font-semibold">
+              M
+            </span>
+          }
+        />
+        <CertificateCard
+          type="zkKYC Certificate"
+          name="Medium"
+          logo={
+            <span className="font-red-hat-display text-base-white text-xl font-semibold">
+              M
+            </span>
+          }
+        />
+        <CertificateCard
+          type="zkKYC Certificate"
+          name="High"
+          logo={
+            <span className="font-red-hat-display text-base-white text-xl font-semibold">
+              M
+            </span>
+          }
+        />
+      </div>
+
+      <div className="mt-10 flex w-98.25 flex-col gap-3">
+        <GuardianCard
+          name="Occam"
+          url="zk.occam.fi"
+          totalIssued={1234}
+          logo={
+            <img
+              src="http://localhost:3845/assets/7de2cd6e8f6160e8f26e25dc46dbc3cce4d5b760.svg"
+              alt="Occam"
+              className="size-full object-contain"
+            />
+          }
+        />
+        <ProofCard
+          title="KYC Proof"
+          subtitle="ZK Certificate proof"
+          avatar={
+            <img
+              src="http://localhost:3845/assets/8a0d91de2dd45462d638aadec3e3611421459e32.png"
+              alt="KYC"
+              className="size-full object-cover"
+            />
+          }
         />
       </div>
     </Layout>

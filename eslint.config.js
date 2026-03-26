@@ -85,8 +85,8 @@ export default defineConfig([
           groups: [
             "react",
             "type",
-            ["builtin", "external"],
             "internal",
+            ["builtin", "external"],
             ["parent", "sibling", "index"],
             "unknown",
             "assets",
