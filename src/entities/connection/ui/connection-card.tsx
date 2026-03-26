@@ -21,7 +21,7 @@ export const ConnectionCard = ({
   return (
     <div
       className={cn(
-        "group",
+        "group cursor-pointer",
         "flex items-center gap-4 rounded-2xl px-3.5 py-4",
         "bg-[#e7dfe1]",
         "dark:bg-base-white/3",
@@ -41,11 +41,11 @@ export const ConnectionCard = ({
       </div>
 
       {/* Text */}
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-1 select-none">
         <span className="font-inter text-base-black text-sm font-semibold dark:text-[#e7dfe1]">
           {name}
         </span>
-        <span className="font-inter text-base-black/50 truncate text-xs font-light dark:text-[#a4a7ae]">
+        <span className="font-inter text-base-black/50 truncate text-xs font-light dark:text-gray-400">
           {description}
         </span>
       </div>
