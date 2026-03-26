@@ -1,7 +1,9 @@
 import { CertificateCard } from "entities/certificate";
+import { ConnectionCard } from "entities/connection";
 import { GuardianCard } from "entities/guardian";
 import { ProofCard } from "entities/proof";
 import { Layout } from "pages/ui/layout";
+import Wallet from "shared/assets/svgs/wallet.svg?react";
 import { ThemeSwitcher } from "shared/providers/theme";
 import { Button } from "shared/ui/button";
 import { Select } from "shared/ui/select";
@@ -91,6 +93,11 @@ export const Dev = () => {
               className="size-full object-cover"
             />
           }
+        />
+        <ConnectionCard
+          name="Embedded Wallet"
+          description="Quick setup, no extension needed"
+          icon={<Wallet className="text-inherit" />}
         />
       </div>
     </Layout>
