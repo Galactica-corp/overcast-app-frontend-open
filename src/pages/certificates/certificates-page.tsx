@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { CertificateCard } from "entities/certificate";
+import { Page } from "pages/ui/page";
 import { cn } from "shared/utils/cn";
 
 const imgMediumBg =
@@ -35,13 +36,13 @@ export const CertificatesPage = () => {
   const [tab, setTab] = useState<Tab>("active");
 
   return (
-    <section className="flex grow flex-col justify-center gap-6">
+    <Page className="gap-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h1 className="font-red-hat-display text-[36px] leading-[45px] font-semibold tracking-[-0.72px] text-[#e7dfe1]">
+        <Page.Title className="font-red-hat-display text-[36px] leading-[45px] font-semibold tracking-[-0.72px] dark:text-[#e7dfe1]">
           My Certificates
-        </h1>
-        <div className="font-inter flex gap-5 text-lg font-medium text-[#d5d7da]">
+        </Page.Title>
+        <div className="font-inter text-base-black flex gap-5 text-lg font-medium dark:text-[#d5d7da]">
           <button
             onClick={() => setTab("active")}
             className={cn(
@@ -75,6 +76,6 @@ export const CertificatesPage = () => {
           />
         ))}
       </div>
-    </section>
+    </Page>
   );
 };
