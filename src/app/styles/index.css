@@ -3,6 +3,7 @@
 @import "tailwindcss";
 @import "./colors.css";
 @import "./fonts.css";
+@import "./animations.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -10,5 +11,14 @@
   a,
   button {
     cursor: pointer;
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
   }
 }

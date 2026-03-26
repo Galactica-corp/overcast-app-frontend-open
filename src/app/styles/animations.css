@@ -1,0 +1,12 @@
+@keyframes spinner-fade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@theme {
+  --animate-spinner-fade: spinner-fade 0.8s linear infinite;
+}

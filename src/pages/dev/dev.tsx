@@ -7,6 +7,7 @@ import Wallet from "shared/assets/svgs/wallet.svg?react";
 import { ThemeSwitcher } from "shared/providers/theme";
 import { Button } from "shared/ui/button";
 import { Select } from "shared/ui/select";
+import { toast } from "shared/ui/toast";
 
 const NETWORK_OPTIONS = [
   { value: "devnet", label: "Devnet" },
@@ -17,6 +18,20 @@ const NETWORK_OPTIONS = [
 export const Dev = () => {
   return (
     <Layout>
+      <div>
+        <Button
+          size="md"
+          onClick={() =>
+            toast.show({
+              title: "Deploy account contract",
+              description: "Beginning job 8add887cbc9e9c",
+            })
+          }
+        >
+          Show Toast
+        </Button>
+      </div>
+
       <div className="flex items-center gap-3">
         <Button size="sm">Get Certificate</Button>
         <Button size="md">Get Certificate</Button>

@@ -2,6 +2,8 @@ import { BrowserRouter, Route, Routes } from "react-router";
 
 import { ThemeProvider } from "shared/providers/theme";
 
+import { Toaster } from "sonner";
+
 import { CertificatesPage } from "../pages/certificates";
 import { Dev } from "../pages/dev";
 import { GuardiansPage } from "../pages/guardians";
@@ -11,6 +13,7 @@ import "./styles/index.css";
 export const App = () => {
   return (
     <ThemeProvider>
+      <Toaster position="bottom-right" />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Dev />} />
