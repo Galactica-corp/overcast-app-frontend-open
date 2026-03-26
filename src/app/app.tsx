@@ -6,6 +6,7 @@ import { ThemeProvider } from "shared/providers/theme";
 
 import { CertificatesPage } from "../pages/certificates";
 import { Dev } from "../pages/dev";
+import { ProofsPage } from "../pages/proofs";
 
 export const App = () => {
   return (
@@ -15,6 +16,7 @@ export const App = () => {
           <Route element={<Layout />}>
             <Route path="/" element={<Dev />} />
             <Route path="/certificates" element={<CertificatesPage />} />
+            <Route path="/proofs" element={<ProofsPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
