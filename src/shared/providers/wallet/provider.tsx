@@ -1,3 +1,5 @@
+// import "@azguardwallet/types";
+
 import { type ReactNode, useCallback, useRef, useState } from "react";
 
 import type { AzguardRpcClient } from "@azguardwallet/types";
@@ -5,15 +7,29 @@ import type { AzguardRpcClient } from "@azguardwallet/types";
 import { toast } from "sonner";
 
 import { WalletContext, type WalletState } from "./context";
+import {
+  createEmbeddedAccount,
+  hasSavedAccount,
+  loadEmbeddedAccount,
+} from "./embedded/service";
+
+const NODE_URL = import.meta.env.VITE_AZTEC_NODE_URL ?? "http://localhost:8080";
+
+const INITIAL_STATE: WalletState = {
+  walletType: null,
+  status: "disconnected",
+  address: null,
+  session: null,
+  account: null,
+};
 
 export const WalletProvider = ({ children }: { children: ReactNode }) => {
-  const [state, setState] = useState<WalletState>({
-    status: "disconnected",
-    account: null,
-    session: null,
-  });
+  const [state, setState] = useState<WalletState>(INITIAL_STATE);
+  const azguardClientRef = useRef<AzguardRpcClient | null>(null);
 
-  const clientRef = useRef<AzguardRpcClient | null>(null);
+  // ──────────────────────────────────────────────
+  // Azguard wallet
+  // ──────────────────────────────────────────────
 
   const connectAztec = useCallback(async () => {
     if (!window.azguard) {
@@ -27,7 +43,7 @@ export const WalletProvider = ({ children }: { children: ReactNode }) => {
 
     try {
       const client = window.azguard.createClient();
-      clientRef.current = client;
+      azguardClientRef.current = client;
 
       const session = await client.request("connect", {
         dappMetadata: {
@@ -47,39 +63,96 @@ export const WalletProvider = ({ children }: { children: ReactNode }) => {
       });
 
       const account = session.accounts[0] ?? null;
+      const address = account;
 
-      setState({ status: "connected", account, session });
+      setState({
+        walletType: "azguard",
+        status: "connected",
+        address,
+        account,
+        session,
+      });
 
       client.on("session_closed", (_session) => {
-        setState({ status: "disconnected", account: null, session: null });
-        clientRef.current = null;
+        setState(INITIAL_STATE);
+        azguardClientRef.current = null;
       });
     } catch (error) {
       setState((prev) => ({ ...prev, status: "disconnected" }));
-      const message =
-        error instanceof Error ? error.message : "Failed to connect to Azguard";
-      toast.error(message);
+      toast.error(
+        error instanceof Error ? error.message : "Failed to connect to Azguard"
+      );
     }
   }, []);
 
+  // ──────────────────────────────────────────────
+  // Embedded wallet
+  // ──────────────────────────────────────────────
+
+  const connectEmbedded = useCallback(async () => {
+    setState((prev) => ({
+      ...prev,
+      status: "connecting",
+      walletType: "embedded",
+    }));
+
+    try {
+      let address: string;
+
+      if (hasSavedAccount()) {
+        address = await loadEmbeddedAccount(NODE_URL);
+      } else {
+        setState((prev) => ({ ...prev, status: "deploying" }));
+        address = await createEmbeddedAccount(NODE_URL);
+      }
+
+      setState({
+        walletType: "embedded",
+        status: "connected",
+        address,
+        session: null,
+        account: null,
+      });
+    } catch (error) {
+      setState(INITIAL_STATE);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Failed to connect embedded wallet"
+      );
+    }
+  }, []);
+
+  // ──────────────────────────────────────────────
+  // Disconnect
+  // ──────────────────────────────────────────────
+
   const disconnect = useCallback(async () => {
-    const { session } = state;
-    if (clientRef.current && session) {
+    const { session, walletType } = state;
+
+    if (walletType === "azguard" && azguardClientRef.current && session) {
       try {
-        await clientRef.current.request("close_session", session.id);
+        await azguardClientRef.current.request("close_session", session.id);
       } catch {
         // Ignore cleanup errors
       }
+      azguardClientRef.current = null;
     }
-    setState({ status: "disconnected", account: null, session: null });
-    clientRef.current = null;
+
+    setState(INITIAL_STATE);
   }, [state]);
 
-  const isInstalled = typeof window !== "undefined" && !!window.azguard;
+  const isAzguardInstalled = typeof window !== "undefined" && !!window.azguard;
 
   return (
     <WalletContext.Provider
-      value={{ ...state, isInstalled, connectAztec, disconnect }}
+      value={{
+        ...state,
+        isAzguardInstalled,
+        connectAztec,
+        connectEmbedded,
+        disconnect,
+      }}
     >
       {children}
     </WalletContext.Provider>

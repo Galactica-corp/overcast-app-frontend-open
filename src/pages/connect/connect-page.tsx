@@ -31,7 +31,7 @@ const WALLETS = [
 
 export const ConnectPage = () => {
   const { theme } = useTheme();
-  const { connectAztec, status } = useWallet();
+  const { connectAztec, connectEmbedded, status } = useWallet();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -73,11 +73,10 @@ export const ConnectPage = () => {
                   icon={<WalletIcon />}
                   onClick={
                     id === "aztec"
-                      ? () => {
-                          console.log("click");
-                          connectAztec();
-                        }
-                      : undefined
+                      ? () => void connectAztec()
+                      : id === "embedded"
+                        ? () => void connectEmbedded()
+                        : undefined
                   }
                 />
               ))}
