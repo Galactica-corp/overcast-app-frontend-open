@@ -20,6 +20,7 @@ export const ConnectionCard = ({
 }: ConnectionCardProps) => {
   return (
     <div
+      onClick={onClick}
       className={cn(
         "group cursor-pointer",
         "flex items-center gap-4 rounded-2xl px-3.5 py-4",
@@ -52,7 +53,6 @@ export const ConnectionCard = ({
 
       {/* Chevron button */}
       <button
-        onClick={onClick}
         className={cn(
           "flex size-10 shrink-0 items-center justify-center text-gray-400 group-hover:text-gray-600",
           "transition-colors"
