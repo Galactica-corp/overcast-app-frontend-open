@@ -1,7 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 
 import { ThemeProvider } from "shared/providers/theme";
-import { WalletProvider } from "shared/providers/wallet";
 
 import { Toaster } from "sonner";
 
@@ -15,7 +14,6 @@ import "./styles/index.css";
 export const App = () => {
   return (
     <ThemeProvider>
-      <WalletProvider>
       <Toaster position="bottom-right" />
       <BrowserRouter>
         <Routes>
@@ -26,7 +24,6 @@ export const App = () => {
           <Route path="/proofs" element={<ProofsPage />} />
         </Routes>
       </BrowserRouter>
-      </WalletProvider>
     </ThemeProvider>
   );
 };

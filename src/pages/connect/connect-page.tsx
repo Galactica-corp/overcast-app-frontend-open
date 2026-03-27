@@ -1,12 +1,8 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router";
-
 import { ConnectionCard } from "entities/connection/ui/connection-card";
 import { Footer } from "pages/ui/layout";
 import Logo from "shared/assets/svgs/logo-gradient.svg?react";
 import WalletIcon from "shared/assets/svgs/wallet.svg?react";
 import { useTheme } from "shared/providers/theme";
-import { useWallet } from "shared/providers/wallet";
 
 const lightScreenshot = "/connect-page-bg-light.png";
 const darkScreenshot = "/connect-page-bg-dark.png";
@@ -31,15 +27,6 @@ const WALLETS = [
 
 export const ConnectPage = () => {
   const { theme } = useTheme();
-  const { connectAztec, connectEmbedded, status } = useWallet();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (status === "connected") {
-      void navigate("/guardians");
-    }
-  }, [status, navigate]);
-
   return (
     <div className="flex min-h-dvh">
       {/* Left panel */}
@@ -71,13 +58,9 @@ export const ConnectPage = () => {
                   name={name}
                   description={description}
                   icon={<WalletIcon />}
-                  onClick={
-                    id === "aztec"
-                      ? () => void connectAztec()
-                      : id === "embedded"
-                        ? () => void connectEmbedded()
-                        : undefined
-                  }
+                  onClick={() => {
+                    //
+                  }}
                 />
               ))}
             </div>
