@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CertificateCard } from "entities/certificate";
 import { Layout } from "pages/ui/layout";
 import { Page } from "pages/ui/page";
+import { useCertificates } from "shared/queries/use-certificates/use-certificates";
 import { cn } from "shared/utils/cn";
 
 const imgMediumBg =
@@ -35,6 +36,9 @@ const MediumLogo = () => (
 
 export const CertificatesPage = () => {
   const [tab, setTab] = useState<Tab>("active");
+  const { certificates } = useCertificates();
+
+  console.log(certificates);
 
   return (
     <Layout>

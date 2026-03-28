@@ -11,8 +11,6 @@ import { truncateAddress } from "shared/utils/truncate-address";
 import avatarSrc from "shared/assets/avatar.png";
 import devnetSrc from "shared/assets/dev.png";
 
-const address = "0xdac17f958d2ee523a2206206994597c13d831ec7";
-
 const renderIcon = (src: string, alt: string): ReactNode => {
   return <img className="size-4 shrink-0" src={src} alt={alt} />;
 };
@@ -23,8 +21,15 @@ type Props = {
 
 export const Controls = (props: Props) => {
   const { className } = props;
-  const { disconnect, config, currentConfig, networkName, switchNetwork } =
-    useAztecWallet();
+  const {
+    disconnect,
+    address,
+    config,
+    currentConfig,
+    networkName,
+    switchNetwork,
+  } = useAztecWallet();
+
   console.log("NETWORK: ", networkName);
   const networkOptions = config.networks.map((network) => {
     const option: SelectOption = {

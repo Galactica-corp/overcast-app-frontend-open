@@ -1,4 +1,4 @@
-import type { AztecNetwork } from './constants';
+import type { AztecNetwork } from "./constants";
 
 /**
  * Configuration for a deployed contract on a network.
@@ -18,6 +18,13 @@ export interface DeployedContractConfig {
  */
 export type FeePaymentContractsConfig = Record<string, DeployedContractConfig>;
 
+export interface ShamirDisclosureNetworkConfig {
+  recipientCount: number;
+  threshold: number;
+  recipients: [string, string, string];
+  participantAddresses: [string, string, string, string, string];
+}
+
 export interface NetworkConfig {
   name: AztecNetwork;
   displayName: string;
@@ -28,6 +35,21 @@ export interface NetworkConfig {
   dripperDeploymentSalt: string;
   tokenContractAddress: string;
   tokenDeploymentSalt: string;
+  certificateRegistryContractAddress: string;
+  certificateRegistryDeploymentSalt: string;
+  /** Admin address used in Certificate Registry constructor (synced from deploy script) */
+  certificateRegistryAdminAddress: string;
+  ageCheckRequirementContractAddress: string;
+  ageCheckRequirementDeploymentSalt: string;
+  sanctionListRequirementContractAddress: string;
+  sanctionListRequirementDeploymentSalt: string;
+  basicDisclosureContractAddress: string;
+  basicDisclosureDeploymentSalt: string;
+  shamirDisclosureContractAddress: string;
+  shamirDisclosureDeploymentSalt: string;
+  shamirDisclosureConstructorArgs: ShamirDisclosureNetworkConfig;
+  useCaseExampleContractAddress: string;
+  useCaseExampleDeploymentSalt: string;
   proverEnabled: boolean;
   isTestnet: boolean;
   /** Fee payment contracts configuration (keyed by contract name, e.g., 'metered') */

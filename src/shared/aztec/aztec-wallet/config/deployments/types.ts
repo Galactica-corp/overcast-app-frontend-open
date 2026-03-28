@@ -2,7 +2,7 @@
  * Deployment configuration types for Aztec contracts
  */
 
-import { NETWORK_URLS, type NetworkType } from '../networks/constants';
+import { NETWORK_URLS, type NetworkType } from "../networks/constants";
 
 /**
  * Contract deployment information
@@ -12,14 +12,40 @@ export interface ContractDeployment {
   salt: string;
 }
 
+export interface ShamirDisclosureConstructorArgs {
+  recipientCount: number;
+  threshold: number;
+  recipients: [string, string, string];
+  participantAddresses: [string, string, string, string, string];
+}
+
 /**
- * Full deployment configuration for a network
+ * Full deployment configuration for a network.
+ * certificateRegistryContract, ageCheckRequirementContract, sanctionListRequirementContract,
+ * basicDisclosureContract, shamirDisclosureContract, and useCaseExampleContract
+ * are populated by scripts/deploy_contract.ts (root).
  */
 export interface DeploymentConfig {
   network: NetworkType;
   nodeUrl: string;
   dripperContract: ContractDeployment;
   tokenContract: ContractDeployment;
+  /** Set by root yarn deploy (scripts/deploy_contract.ts) */
+  certificateRegistryContract?: ContractDeployment;
+  /** Set by root yarn deploy (scripts/deploy_contract.ts) */
+  ageCheckRequirementContract?: ContractDeployment;
+  /** Optional requirement checker variant */
+  sanctionListRequirementContract?: ContractDeployment;
+  /** Set by root yarn deploy (scripts/deploy_contract.ts) */
+  basicDisclosureContract?: ContractDeployment;
+  /** Set by root yarn deploy (scripts/deploy_contract.ts) */
+  shamirDisclosureContract?: ContractDeployment;
+  /** Constructor args required to deterministically reconstruct Shamir instance */
+  shamirDisclosureConstructorArgs?: ShamirDisclosureConstructorArgs;
+  /** Set by root yarn deploy (scripts/deploy_contract.ts) */
+  useCaseExampleContract?: ContractDeployment;
+  /** Admin address used in Certificate Registry constructor; set by root yarn deploy */
+  certificateRegistryAdminAddress?: string;
   deployer: string;
   proverEnabled: boolean;
   deployedAt: string;
@@ -29,9 +55,9 @@ export interface DeploymentConfig {
  * Placeholder values for undeployed contracts
  */
 export const PLACEHOLDER_ADDRESS =
-  '0x0000000000000000000000000000000000000000000000000000000000000000';
+  "0x0000000000000000000000000000000000000000000000000000000000000000";
 export const PLACEHOLDER_SALT =
-  '0x0000000000000000000000000000000000000000000000000000000000000000';
+  "0x0000000000000000000000000000000000000000000000000000000000000000";
 
 /**
  * Check if a deployment config has valid (non-placeholder) contract addresses
@@ -45,10 +71,11 @@ export const isDeploymentValid = (config: DeploymentConfig): boolean => {
 };
 
 /**
- * Default sandbox deployment config (placeholder until contracts are deployed)
+ * Default sandbox deployment config (placeholder until contracts are deployed).
+ * Run `yarn deploy` from repo root to deploy Certificate Registry + Age Check Requirement + Use Case Example and update this file.
  */
 export const DEFAULT_SANDBOX_DEPLOYMENT: DeploymentConfig = {
-  network: 'sandbox',
+  network: "sandbox",
   nodeUrl: NETWORK_URLS.sandbox,
   dripperContract: {
     address: PLACEHOLDER_ADDRESS,
@@ -58,16 +85,53 @@ export const DEFAULT_SANDBOX_DEPLOYMENT: DeploymentConfig = {
     address: PLACEHOLDER_ADDRESS,
     salt: PLACEHOLDER_SALT,
   },
+  certificateRegistryContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  ageCheckRequirementContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  sanctionListRequirementContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  basicDisclosureContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  shamirDisclosureContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  shamirDisclosureConstructorArgs: {
+    recipientCount: 0,
+    threshold: 0,
+    recipients: [PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS],
+    participantAddresses: [
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+    ],
+  },
+  useCaseExampleContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  certificateRegistryAdminAddress: PLACEHOLDER_ADDRESS,
   deployer: PLACEHOLDER_ADDRESS,
   proverEnabled: false,
-  deployedAt: '',
+  deployedAt: "",
 };
 
 /**
  * Default devnet deployment config (placeholder until contracts are deployed)
  */
 export const DEFAULT_DEVNET_DEPLOYMENT: DeploymentConfig = {
-  network: 'devnet',
+  network: "devnet",
   nodeUrl: NETWORK_URLS.devnet,
   dripperContract: {
     address: PLACEHOLDER_ADDRESS,
@@ -77,7 +141,44 @@ export const DEFAULT_DEVNET_DEPLOYMENT: DeploymentConfig = {
     address: PLACEHOLDER_ADDRESS,
     salt: PLACEHOLDER_SALT,
   },
+  certificateRegistryContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  ageCheckRequirementContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  sanctionListRequirementContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  basicDisclosureContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  shamirDisclosureContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  shamirDisclosureConstructorArgs: {
+    recipientCount: 0,
+    threshold: 0,
+    recipients: [PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS],
+    participantAddresses: [
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+    ],
+  },
+  useCaseExampleContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  certificateRegistryAdminAddress: PLACEHOLDER_ADDRESS,
   deployer: PLACEHOLDER_ADDRESS,
   proverEnabled: true,
-  deployedAt: '',
+  deployedAt: "",
 };

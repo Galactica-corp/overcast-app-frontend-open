@@ -5,17 +5,17 @@ import type {
 
 import { CertificateRegistryContract } from "shared/artifacts/CertificateRegistry";
 import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
+import { SharedPXEService } from "shared/aztec/aztec-wallet/services/aztec";
+import { contractsConfig } from "shared/config/contracts";
 
 import { AztecAddress } from "@aztec/aztec.js/addresses";
 import { Contract } from "@aztec/aztec.js/contracts";
 import { Fr } from "@aztec/aztec.js/fields";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { registerGuardianWhitelistAsSenders } from "../../aztec-wallet/services/aztec/pxe/senderRegistration";
-import { SharedPXEService } from "../../aztec-wallet/services/aztec/pxe/SharedPXEService";
-import { contractsConfig } from "../../config/contracts";
-import { queuePxeCall } from "../../utils";
-import { queryKeys } from "./queryKeys";
+import { queryKeys } from "../queryKeys";
+import { queuePxeCall } from "./pxeQueue";
+import { registerGuardianWhitelistAsSenders } from "./register-guardian-whitelist-as-senders";
 
 /** Simulated return type of get_user_certificates_and_content (UserCertificatesPage). */
 interface UserCertificatesPageResult {
@@ -94,8 +94,14 @@ interface UseCertificatesReturn {
 export const useCertificates = (
   options: UseCertificatesOptions = {}
 ): UseCertificatesReturn => {
-  const { account, connector, currentConfig, isPXEInitialized } =
-    useAztecWallet();
+  const {
+    account,
+    connector,
+    getWallet,
+    getPXE,
+    currentConfig,
+    isPXEInitialized,
+  } = useAztecWallet();
   const queryClient = useQueryClient();
 
   const registryAddress = currentConfig
@@ -114,8 +120,8 @@ export const useCertificates = (
   const query = useQuery({
     queryKey: queryKeys.certificates.list(registryAddress ?? "", ownerAddress),
     queryFn: async (): Promise<CertificateData[]> => {
-      const wallet = connector!.getWallet();
-      const pxe = connector!.getPXE();
+      const wallet = getWallet();
+      const pxe = getPXE();
       if (!wallet || !pxe || !registryAddress || !account || !currentConfig) {
         return [];
       }
@@ -167,14 +173,15 @@ export const useCertificates = (
         // Keep PXE sender sync in step with the on-chain guardian whitelist so
         // incoming guardian-emitted notes can be discovered by this wallet.
         try {
-          const guardianWhitelist = (await queuePxeCall(() =>
+          const simulationResult = await queuePxeCall(() =>
             contract.methods
               .get_whitelisted_guardians()
               .simulate({ from: owner })
-          )) as bigint[];
+          );
+
+          const guardianWhitelist = simulationResult.result as bigint[];
 
           const sharedPxeInstance = SharedPXEService.getExistingInstance(
-            currentConfig.nodeUrl,
             currentConfig.name
           );
 
@@ -197,11 +204,12 @@ export const useCertificates = (
         let pageIndex = 0;
 
         while (true) {
-          const page = (await queuePxeCall(() =>
+          const simulationResult = await queuePxeCall(() =>
             contract.methods
               .get_user_certificates_and_content(owner, pageIndex)
               .simulate({ from: owner })
-          )) as UserCertificatesPageResult;
+          );
+          const page = simulationResult.result as UserCertificatesPageResult;
 
           if (page.count === 0) break;
           if (!isNotEmptyPage(page)) break;
@@ -216,7 +224,7 @@ export const useCertificates = (
       } catch (err) {
         const message = err instanceof Error ? err.message : "Unknown error";
         throw new Error(`Failed to load certificates: ${message}`, {
-          cause: err instanceof Error ? err : undefined,
+          cause: err,
         });
       }
     },

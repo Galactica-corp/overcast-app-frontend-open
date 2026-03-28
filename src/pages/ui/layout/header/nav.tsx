@@ -8,7 +8,7 @@ const items = [
   {
     icon: <Bank className="text-current" />,
     label: "Guardians",
-    to: "/guardians",
+    to: "/",
   },
   {
     icon: <CheckVerified className="text-current" />,

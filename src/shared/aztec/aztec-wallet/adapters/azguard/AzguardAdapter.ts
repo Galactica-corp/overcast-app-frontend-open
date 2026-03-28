@@ -5,32 +5,32 @@
  * connection logic while keeping the hook wallet-agnostic.
  */
 
-import type { ContractArtifact } from '@aztec/aztec.js/abi';
-import type { AccountWithSecretKey } from '@aztec/aztec.js/account';
-import {
-  getChainId,
-  type AztecChainId,
-  type AztecNetwork,
-} from '../../config/networks/constants';
-import { parseAddressFromCaip } from '../../utils/caip';
-import { AzguardWalletService } from './AzguardWalletService';
 import type {
   BrowserWalletOperationResult,
   BrowserWalletOperation,
-} from '../../types/browserWallet';
+} from "../../types/browserWallet";
 import type {
   IBrowserWalletAdapter,
   BrowserWalletState,
-} from '../../types/browserWalletAdapter';
+} from "../../types/browserWalletAdapter";
 import type {
   CaipAccount,
   CaipChain,
   SimulateViewsOperation,
   SendTransactionOperation,
-  AztecGetTxReceiptOperation,
   RegisterContractOperation,
   Operation,
-} from '@azguardwallet/types';
+} from "@azguardwallet/types";
+import type { ContractArtifact } from "@aztec/aztec.js/abi";
+import type { AccountWithSecretKey } from "@aztec/aztec.js/account";
+
+import {
+  getChainId,
+  type AztecChainId,
+  type AztecNetwork,
+} from "../../config/networks/constants";
+import { parseAddressFromCaip } from "../../utils/caip";
+import { AzguardWalletService } from "./AzguardWalletService";
 
 // =============================================================================
 // Azguard-specific artifact normalization
@@ -61,23 +61,23 @@ const normalizeArtifactForAzguard = (artifact: ContractArtifact): unknown => ({
 });
 
 const AZGUARD_METHODS = [
-  'register_contract',
-  'send_transaction',
-  'simulate_views',
-  'simulate_utility',
-  'add_private_authwit',
-  'call',
+  "register_contract",
+  "send_transaction",
+  "simulate_views",
+  "simulate_utility",
+  "add_private_authwit",
+  "call",
 ] as const;
 
 const buildDappMetadata = () => ({
-  name: 'Aztec Web Boilerplate',
-  description: 'Privacy-first application built on Aztec Network',
-  url: typeof window !== 'undefined' ? window.location.origin : undefined,
+  name: "Aztec Web Boilerplate",
+  description: "Privacy-first application built on Aztec Network",
+  url: typeof window !== "undefined" ? window.location.origin : undefined,
 });
 
 export class AzguardAdapter implements IBrowserWalletAdapter {
-  readonly id = 'azguard';
-  readonly label = 'Azguard Wallet';
+  readonly id = "azguard";
+  readonly label = "Azguard Wallet";
 
   private service: AzguardWalletService;
 
@@ -124,47 +124,47 @@ export class AzguardAdapter implements IBrowserWalletAdapter {
    */
   private toAzguardOperation(op: BrowserWalletOperation): Operation {
     switch (op.kind) {
-      case 'simulate_views': {
+      case "simulate_views": {
         const azguardOp: SimulateViewsOperation = {
-          kind: 'simulate_views',
+          kind: "simulate_views",
           account: op.account as CaipAccount,
           calls: op.calls.map((call) => ({
-            kind: 'call' as const,
+            kind: "call" as const,
             contract: call.contract,
             method: call.method,
             args: call.args.map((arg) =>
-              typeof arg === 'bigint' ? arg.toString() : String(arg)
+              typeof arg === "bigint" ? arg.toString() : String(arg)
             ),
           })),
         };
         return azguardOp;
       }
-      case 'send_transaction': {
+      case "send_transaction": {
         const azguardOp: SendTransactionOperation = {
-          kind: 'send_transaction',
+          kind: "send_transaction",
           account: op.account as CaipAccount,
           actions: op.calls.map((call) => ({
-            kind: 'call' as const,
+            kind: "call" as const,
             contract: call.contract,
             method: call.method,
             args: call.args.map((arg) =>
-              typeof arg === 'bigint' ? arg.toString() : arg
+              typeof arg === "bigint" ? arg.toString() : arg
             ),
           })),
         };
         return azguardOp;
       }
-      case 'aztec_getTxReceipt': {
+      case "aztec_getTxReceipt": {
         const azguardOp: AztecGetTxReceiptOperation = {
-          kind: 'aztec_getTxReceipt',
+          kind: "aztec_getTxReceipt",
           chain: op.chain as CaipChain,
           txHash: op.txHash,
         };
         return azguardOp;
       }
-      case 'register_contract': {
+      case "register_contract": {
         const azguardOp: RegisterContractOperation = {
-          kind: 'register_contract',
+          kind: "register_contract",
           chain: op.chain as CaipChain,
           address: op.address,
           instance: op.instance,
@@ -175,6 +175,10 @@ export class AzguardAdapter implements IBrowserWalletAdapter {
         };
         return azguardOp;
       }
+      default:
+        throw new Error(
+          `Unsupported operation kind: ${(op as { kind: string }).kind}`
+        );
     }
   }
 
