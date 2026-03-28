@@ -5,9 +5,10 @@
  * This simplifies the config - devs just pass ['metamask', 'rabby'] instead of full configs.
  */
 
-import { MetaMaskIcon, RabbyIcon, AzguardIcon } from '../assets/icons';
-import type { IconType } from '../types';
-import type { IBrowserWalletAdapter } from '../types/browserWalletAdapter';
+import type { IconType } from "../types";
+import type { IBrowserWalletAdapter } from "../types/browserWalletAdapter";
+
+import { MetaMaskIcon, RabbyIcon, AzguardIcon } from "../assets/icons";
 
 // =============================================================================
 // Types
@@ -36,16 +37,16 @@ export interface AztecWalletPreset {
 
 export const EVM_WALLET_PRESETS: Record<string, EVMWalletPreset> = {
   metamask: {
-    id: 'metamask',
-    name: 'MetaMask',
+    id: "metamask",
+    name: "MetaMask",
     icon: MetaMaskIcon,
-    rdns: 'io.metamask',
+    rdns: "io.metamask",
   },
   rabby: {
-    id: 'rabby',
-    name: 'Rabby',
+    id: "rabby",
+    name: "Rabby",
     icon: RabbyIcon,
-    rdns: 'io.rabby',
+    rdns: "io.rabby",
   },
 };
 
@@ -55,17 +56,17 @@ export const EVM_WALLET_PRESETS: Record<string, EVMWalletPreset> = {
 
 export const AZTEC_WALLET_PRESETS: Record<string, AztecWalletPreset> = {
   azguard: {
-    id: 'azguard',
-    name: 'Azguard',
+    id: "azguard",
+    name: "Azguard",
     icon: AzguardIcon,
     getAdapter: async () => {
       // Dynamic import to avoid bundling if not used (ESM-compatible)
-      const { AzguardAdapter } = await import('../adapters/azguard');
+      const { AzguardAdapter } = await import("../adapters/azguard");
       return new AzguardAdapter();
     },
     checkInstalled: async () => {
       // Lazy import to avoid bundling the client if not used
-      const { AzguardClient } = await import('@azguardwallet/client');
+      const { AzguardClient } = await import("@azguardwallet/client");
       return AzguardClient.isAzguardInstalled();
     },
   },

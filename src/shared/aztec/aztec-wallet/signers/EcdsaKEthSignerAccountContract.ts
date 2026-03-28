@@ -1,6 +1,8 @@
 import type { ContractArtifact } from "@aztec/aztec.js/abi";
 import type { CompleteAddress } from "@aztec/aztec.js/addresses";
 
+import { EcdsaKEthSignerAccountContractArtifact } from "shared/artifacts/EcdsaKEthSignerAccount";
+
 import {
   BaseAccount,
   type AccountContract,
@@ -54,8 +56,7 @@ export class EcdsaKEthSignerAccountContract implements AccountContract {
    * Returns the contract artifact for deployment.
    */
   getContractArtifact(): Promise<ContractArtifact> {
-    return null;
-    // return Promise.resolve(EcdsaKEthSignerAccountContractArtifact);
+    return Promise.resolve(EcdsaKEthSignerAccountContractArtifact);
   }
 
   /**

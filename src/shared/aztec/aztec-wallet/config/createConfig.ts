@@ -1,19 +1,4 @@
-import { isStringArray } from '../utils';
-import { BrowserWalletConnector } from '../connectors/BrowserWalletConnector';
-import { createEmbeddedConnector } from '../connectors/EmbeddedConnector';
-import { ExternalSignerConnector } from '../connectors/ExternalSignerConnector';
-import { ExternalSignerType } from '../types/aztec';
-import {
-  DEFAULT_LABELS,
-  DEFAULT_MODAL_CONFIG,
-  DEFAULT_EMBEDDED_CONFIG,
-} from './defaults';
-import {
-  getAztecWalletPreset,
-  getEVMWalletPreset,
-  AZTEC_WALLET_PRESETS,
-} from './walletPresets';
-import type { ConnectorFactory } from '../connectors/registry';
+import type { ConnectorFactory } from "../connectors/registry";
 import type {
   AztecWalletConfig,
   AztecBrowserWalletConfig,
@@ -22,7 +7,23 @@ import type {
   EVMWalletConfig,
   EVMWalletsGroupConfig,
   ResolvedAztecWalletConfig,
-} from '../types';
+} from "../types";
+
+import { BrowserWalletConnector } from "../connectors/BrowserWalletConnector";
+import { createEmbeddedConnector } from "../connectors/EmbeddedConnector";
+import { ExternalSignerConnector } from "../connectors/ExternalSignerConnector";
+import { ExternalSignerType } from "../types/aztec";
+import { isStringArray } from "../utils";
+import {
+  DEFAULT_LABELS,
+  DEFAULT_MODAL_CONFIG,
+  DEFAULT_EMBEDDED_CONFIG,
+} from "./defaults";
+import {
+  getAztecWalletPreset,
+  getEVMWalletPreset,
+  AZTEC_WALLET_PRESETS,
+} from "./walletPresets";
 
 /**
  * Check if value is a full group config (has 'wallets' property)
@@ -31,9 +32,9 @@ function isFullGroupConfig(
   value: unknown
 ): value is { wallets: unknown[]; label?: string } {
   return (
-    typeof value === 'object' &&
+    typeof value === "object" &&
     value !== null &&
-    'wallets' in value &&
+    "wallets" in value &&
     Array.isArray((value as { wallets: unknown }).wallets)
   );
 }
@@ -80,7 +81,7 @@ function resolveAztecWallets(ids: string[]): AztecBrowserWalletConfig[] {
         checkInstalled: preset.checkInstalled,
       });
     } else {
-      const available = Object.keys(AZTEC_WALLET_PRESETS).join(', ');
+      const available = Object.keys(AZTEC_WALLET_PRESETS).join(", ");
       console.warn(
         `AztecWallet: Unknown Aztec wallet "${id}". Available: ${available}`
       );
@@ -182,7 +183,7 @@ export function createAztecWalletConfig(
 
   // Resolve embedded config
   // Accepts: true, false, or { label?: string, enabled?: boolean }
-  let resolvedEmbedded: ResolvedAztecWalletConfig['walletGroups']['embedded'];
+  let resolvedEmbedded: ResolvedAztecWalletConfig["walletGroups"]["embedded"];
   if (walletGroups.embedded === false) {
     resolvedEmbedded = false;
   } else if (walletGroups.embedded === true || !walletGroups.embedded) {
@@ -238,7 +239,7 @@ export function createAztecWalletConfig(
     resolvedEvmWallets = false;
   }
 
-  const resolvedWalletGroups: ResolvedAztecWalletConfig['walletGroups'] = {
+  const resolvedWalletGroups: ResolvedAztecWalletConfig["walletGroups"] = {
     embedded: resolvedEmbedded,
     aztecWallets: resolvedAztecWallets,
     evmWallets: resolvedEvmWallets,

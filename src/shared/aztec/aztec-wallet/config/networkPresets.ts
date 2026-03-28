@@ -5,8 +5,9 @@
  * Users can override these in their config.
  */
 
-import type { ComponentType } from 'react';
-import { Globe, FlaskConical, Box, Rocket } from 'lucide-react';
+import type { ComponentType } from "react";
+
+import { Globe, FlaskConical, Box, Rocket } from "lucide-react";
 
 // =============================================================================
 // Types
@@ -25,19 +26,19 @@ export interface NetworkPresetDefaults {
 
 export const NETWORK_PRESETS: Record<string, NetworkPresetDefaults> = {
   devnet: {
-    displayName: 'Devnet',
+    displayName: "Devnet",
     icon: Globe,
   },
   sandbox: {
-    displayName: 'Local Network',
+    displayName: "Local Network",
     icon: FlaskConical,
   },
   testnet: {
-    displayName: 'Testnet',
+    displayName: "Testnet",
     icon: Box,
   },
   mainnet: {
-    displayName: 'Mainnet',
+    displayName: "Mainnet",
     icon: Rocket,
   },
 };

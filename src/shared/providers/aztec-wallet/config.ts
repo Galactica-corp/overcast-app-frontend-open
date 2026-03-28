@@ -7,7 +7,7 @@ export const config = createAztecWalletConfig({
   ],
   walletGroups: {
     embedded: true, // встроенный кошелёк (localStorage)
-    // evmWallets: ["metamask", "rabby"], // EVM кошельки (EIP-6963)
+    evmWallets: ["metamask", "rabby"], // EVM кошельки (EIP-6963)
     aztecWallets: ["azguard"], // браузерные расширения
   },
 });

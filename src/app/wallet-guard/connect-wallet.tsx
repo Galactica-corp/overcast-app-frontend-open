@@ -1,9 +1,13 @@
+import { useState } from "react";
+
 import { ConnectionCard } from "entities/connection/ui/connection-card";
 import { Footer } from "pages/ui/layout";
 import Logo from "shared/assets/svgs/logo-gradient.svg?react";
 import WalletIcon from "shared/assets/svgs/wallet.svg?react";
 import { useAztecWallet } from "shared/aztec/aztec-wallet";
 import { useTheme } from "shared/providers/theme";
+
+import { SelectNetwork } from "./select-network";
 
 const lightScreenshot = "/connect-page-bg-light.png";
 const darkScreenshot = "/connect-page-bg-dark.png";
@@ -19,14 +23,24 @@ const WALLETS = [
     name: "Aztec Wallet",
     description: "Azguard and other Aztec wallets",
   },
-  // {
-  //   id: "evm",
-  //   name: "EVM Wallet",
-  //   description: "MetaMask, Rabby, and more",
-  // },
+  {
+    id: "evm",
+    name: "EVM Wallet",
+    description: "MetaMask, Rabby, and more",
+  },
 ] as const;
 
 export const ConnectWallet = () => {
+  const [step, setStep] = useState<"network" | "wallet">("network");
+
+  if (step === "network") {
+    return <SelectNetwork onContinue={() => setStep("wallet")} />;
+  }
+
+  return <ConnectWalletStep />;
+};
+
+const ConnectWalletStep = () => {
   const { theme } = useTheme();
   const {
     connect,
@@ -35,19 +49,19 @@ export const ConnectWallet = () => {
     connectors,
     connectingConnectorId,
     status,
-    networkName,
     error,
   } = useAztecWallet();
 
   console.log({ isConnected, isConnecting, connectors, status, error });
 
   const handleEmbeddedWalletConnect = async () => {
-    // await switchNetwork("sandbox");
     await connect("embedded");
   };
   const handleConnectAztecWallet = async () => {
-    console.log("NetworkName: ", networkName);
     await connect("azguard");
+  };
+  const handleMetamaskConnectWallet = async () => {
+    await connect("metamask");
   };
 
   return (
@@ -85,6 +99,7 @@ export const ConnectWallet = () => {
                   onClick={() => {
                     if (id === "embedded") return handleEmbeddedWalletConnect();
                     if (id === "aztec") return handleConnectAztecWallet();
+                    if (id === "evm") return handleMetamaskConnectWallet();
                     //
                   }}
                 />

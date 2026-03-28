@@ -38,7 +38,7 @@ export type NetworkStore = State & Actions;
 const INITIAL_STATE: State = {
   currentConfig: DEVNET_CONFIG,
   configuredNetworks: {} as Record<AztecNetwork, NetworkConfig>,
-  defaultNetwork: "devnet",
+  defaultNetwork: "sandbox",
   isInitialized: false,
 };
 
