@@ -1,6 +1,10 @@
 import { useState, type ReactNode } from "react";
 
-import { Select } from "shared/ui/select";
+import type { AztecNetwork } from "shared/aztec/aztec-wallet/config/networks";
+
+import { useAztecWallet } from "shared/aztec/aztec-wallet";
+import { Button } from "shared/ui/button";
+import { Select, type SelectOption } from "shared/ui/select";
 import { cn } from "shared/utils/cn";
 import { truncateAddress } from "shared/utils/truncate-address";
 
@@ -13,42 +17,64 @@ const renderIcon = (src: string, alt: string): ReactNode => {
   return <img className="size-4 shrink-0" src={src} alt={alt} />;
 };
 
-const NETWORK_OPTIONS = [
-  { value: "devnet", label: "Devnet", icon: renderIcon(devnetSrc, "devnet") },
-  {
-    value: "testnet",
-    label: "Testnet",
-    icon: renderIcon(devnetSrc, "testnet"),
-  },
-  {
-    value: "mainnet",
-    label: "Mainnet",
-    icon: renderIcon(devnetSrc, "mainnet"),
-  },
-];
-
 type Props = {
   className?: string;
 };
 
 export const Controls = (props: Props) => {
   const { className } = props;
-  const [network, setNetwork] = useState(NETWORK_OPTIONS[0].value);
-  const selectedOption = NETWORK_OPTIONS.find((opt) => opt.value === network);
+  const { disconnect, config, currentConfig, networkName, switchNetwork } =
+    useAztecWallet();
+  console.log("NETWORK: ", networkName);
+  const networkOptions = config.networks.map((network) => {
+    const option: SelectOption = {
+      label: network.displayName ?? network.name,
+      value: network.name,
+      icon: renderIcon(devnetSrc, network.name),
+    };
+    return option;
+  });
+
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleDisconnect = async () => {
+    disconnect();
+  };
+
+  const handleSwitchNetwork = (network: string) => {
+    switchNetwork(network as AztecNetwork);
+  };
 
   return (
-    <div className={cn("flex items-center gap-3", className)}>
+    <div className={cn("flex items-center", className)}>
       <Select
-        options={NETWORK_OPTIONS}
-        value={network}
-        onValueChange={setNetwork}
-        triggerIcon={selectedOption?.icon}
+        options={networkOptions}
+        value={networkName}
+        onValueChange={handleSwitchNetwork}
+        triggerIcon={renderIcon(devnetSrc, currentConfig.name)}
       />
-      <span className="text-base-black/50 dark:text-gray-300/50">
-        {truncateAddress(address)}
-      </span>
+      <Button
+        variant="ghost"
+        className={"gap-3 text-base font-normal"}
+        onClick={handleDisconnect}
+        onMouseEnter={() => {
+          setIsHovered(true);
+        }}
+        onMouseLeave={() => {
+          setIsHovered(false);
+        }}
+      >
+        <span
+          className={cn(
+            "text-base-black/50 dark:text-gray-300/50",
+            isHovered && "text-brand-orange"
+          )}
+        >
+          {isHovered ? "Diconnect" : truncateAddress(address)}
+        </span>
 
-      <img className="size-8" alt="avatar" src={avatarSrc} />
+        <img className="size-8" alt="avatar" src={avatarSrc} />
+      </Button>
     </div>
   );
 };

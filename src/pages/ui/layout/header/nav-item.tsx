@@ -14,7 +14,7 @@ export const NavItem = ({ icon, label, to }: Props) => (
     {({ isActive }) => (
       <div
         className={cn(
-          "hover:bg-brand-orange/3 flex items-center gap-2 rounded-[26px] px-3 py-2 transition-colors",
+          "hover:bg-brand-orange/3 flex items-center gap-2 rounded-[26px] px-3 py-2 outline-hidden transition-colors",
           isActive ? "bg-brand-orange/5" : "bg-transparent"
         )}
       >

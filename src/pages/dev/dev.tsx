@@ -4,6 +4,7 @@ import { GuardianCard } from "entities/guardian";
 import { ProofCard } from "entities/proof";
 import { Layout } from "pages/ui/layout";
 import Wallet from "shared/assets/svgs/wallet.svg?react";
+import { useAztecWallet } from "shared/aztec/aztec-wallet";
 import { ThemeSwitcher } from "shared/providers/theme";
 import { Button } from "shared/ui/button";
 import { Select } from "shared/ui/select";
@@ -11,11 +12,12 @@ import { toast } from "shared/ui/toast";
 
 const NETWORK_OPTIONS = [
   { value: "devnet", label: "Devnet" },
-  { value: "testnet", label: "Testnet" },
-  { value: "mainnet", label: "Mainnet" },
+  { value: "sandbox", label: "Sandbox" },
 ];
 
 export const Dev = () => {
+  const { isConnected } = useAztecWallet();
+
   return (
     <Layout>
       <div>

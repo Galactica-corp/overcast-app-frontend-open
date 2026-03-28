@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 
 import ChevronRight from "shared/assets/svgs/chevron-right.svg?react";
+import { Spinner } from "shared/ui/spinner";
 import { cn } from "shared/utils/cn";
 
 interface ConnectionCardProps {
   name: string;
+  isLoading: boolean;
   description: string;
   icon: ReactNode;
   onClick?: () => void;
@@ -17,6 +19,7 @@ export const ConnectionCard = ({
   icon,
   onClick,
   className,
+  isLoading,
 }: ConnectionCardProps) => {
   return (
     <div
@@ -51,15 +54,19 @@ export const ConnectionCard = ({
         </span>
       </div>
 
+      {isLoading ? (
+        <Spinner />
+      ) : (
+        <button
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center text-gray-400 group-hover:text-gray-600",
+            "transition-colors"
+          )}
+        >
+          <ChevronRight />
+        </button>
+      )}
       {/* Chevron button */}
-      <button
-        className={cn(
-          "flex size-10 shrink-0 items-center justify-center text-gray-400 group-hover:text-gray-600",
-          "transition-colors"
-        )}
-      >
-        <ChevronRight />
-      </button>
     </div>
   );
 };

@@ -2,6 +2,7 @@ import { ConnectionCard } from "entities/connection/ui/connection-card";
 import { Footer } from "pages/ui/layout";
 import Logo from "shared/assets/svgs/logo-gradient.svg?react";
 import WalletIcon from "shared/assets/svgs/wallet.svg?react";
+import { useAztecWallet } from "shared/aztec/aztec-wallet";
 import { useTheme } from "shared/providers/theme";
 
 const lightScreenshot = "/connect-page-bg-light.png";
@@ -18,15 +19,37 @@ const WALLETS = [
     name: "Aztec Wallet",
     description: "Azguard and other Aztec wallets",
   },
-  {
-    id: "evm",
-    name: "EVM Wallet",
-    description: "MetaMask, Rabby, and more",
-  },
+  // {
+  //   id: "evm",
+  //   name: "EVM Wallet",
+  //   description: "MetaMask, Rabby, and more",
+  // },
 ] as const;
 
-export const ConnectPage = () => {
+export const ConnectWallet = () => {
   const { theme } = useTheme();
+  const {
+    connect,
+    isConnected,
+    isConnecting,
+    connectors,
+    connectingConnectorId,
+    status,
+    networkName,
+    error,
+  } = useAztecWallet();
+
+  console.log({ isConnected, isConnecting, connectors, status, error });
+
+  const handleEmbeddedWalletConnect = async () => {
+    // await switchNetwork("sandbox");
+    await connect("embedded");
+  };
+  const handleConnectAztecWallet = async () => {
+    console.log("NetworkName: ", networkName);
+    await connect("azguard");
+  };
+
   return (
     <div className="flex min-h-dvh">
       {/* Left panel */}
@@ -57,8 +80,11 @@ export const ConnectPage = () => {
                   key={id}
                   name={name}
                   description={description}
+                  isLoading={connectingConnectorId === id}
                   icon={<WalletIcon />}
                   onClick={() => {
+                    if (id === "embedded") return handleEmbeddedWalletConnect();
+                    if (id === "aztec") return handleConnectAztecWallet();
                     //
                   }}
                 />
