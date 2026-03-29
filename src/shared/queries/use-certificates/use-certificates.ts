@@ -122,6 +122,11 @@ export const useCertificates = (
     queryFn: async (): Promise<CertificateData[]> => {
       const wallet = getWallet();
       const pxe = getPXE();
+      console.log(
+        "checks",
+        !wallet || !pxe || !registryAddress || !account || !currentConfig,
+        { wallet, pxe, registryAddress, account, currentConfig }
+      );
       if (!wallet || !pxe || !registryAddress || !account || !currentConfig) {
         return [];
       }
@@ -136,6 +141,8 @@ export const useCertificates = (
         } catch {
           registeredInstance = undefined;
         }
+
+        console.log("registeredInstance", registeredInstance);
 
         if (!registeredInstance) {
           const deployParams =
@@ -152,16 +159,22 @@ export const useCertificates = (
             }
           );
 
+          console.log("instance", instance);
+
           if (!instance.address.equals(contractAddress)) {
             throw new Error(
               `CertificateRegistry instantiation mismatch: expected ${contractAddress.toString()}, got ${instance.address.toString()}`
             );
           }
 
-          await pxe.registerContract({
-            instance,
-            artifact: CertificateRegistryContract.artifact,
-          });
+          try {
+            await pxe.registerContract({
+              instance,
+              artifact: CertificateRegistryContract.artifact,
+            });
+          } catch (e) {
+            console.error("errr", e);
+          }
         }
 
         const contract = await Contract.at(
@@ -169,6 +182,8 @@ export const useCertificates = (
           CertificateRegistryContract.artifact,
           wallet
         );
+
+        console.log("contract", contract);
 
         // Keep PXE sender sync in step with the on-chain guardian whitelist so
         // incoming guardian-emitted notes can be discovered by this wallet.
@@ -209,6 +224,7 @@ export const useCertificates = (
               .get_user_certificates_and_content(owner, pageIndex)
               .simulate({ from: owner })
           );
+          console.log("simulationResult", simulationResult.result);
           const page = simulationResult.result as UserCertificatesPageResult;
 
           if (page.count === 0) break;

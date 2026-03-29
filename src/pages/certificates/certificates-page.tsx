@@ -6,6 +6,8 @@ import { Page } from "pages/ui/page";
 import { useCertificates } from "shared/queries/use-certificates/use-certificates";
 import { cn } from "shared/utils/cn";
 
+import { ShieldCheck } from "lucide-react";
+
 const imgMediumBg =
   "http://localhost:3845/assets/3c216a228014ccfd6d1a9ebbca1516693e01451a.svg";
 const imgMediumLogo =
@@ -72,7 +74,23 @@ export const CertificatesPage = () => {
 
         {/* Cards */}
         <div className="flex flex-wrap gap-4.5">
-          {CERTIFICATES.map((cert) => (
+          {certificates.map((cert) => (
+            <CertificateCard
+              key={cert.uniqueId}
+              type={cert.contentType}
+              name={cert.guardian}
+              className="flex-1"
+              logo={<ShieldCheck />}
+              // logo={<MediumLogo />}
+            />
+          ))}
+
+          {!certificates.length && (
+            <div className="text-base-white/30 flex w-full items-center justify-center py-8 text-center">
+              You have no certificates
+            </div>
+          )}
+          {/* {CERTIFICATES.map((cert) => (
             <CertificateCard
               key={cert.id}
               type={cert.type}
@@ -80,7 +98,7 @@ export const CertificatesPage = () => {
               className="flex-1"
               logo={<MediumLogo />}
             />
-          ))}
+          ))} */}
         </div>
       </Page>
     </Layout>
