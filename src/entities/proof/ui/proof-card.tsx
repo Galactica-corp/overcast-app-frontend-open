@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Button } from "shared/ui/button";
+import { Spinner } from "shared/ui/spinner";
 import { cn } from "shared/utils/cn";
 
 interface ProofCardProps {
@@ -9,6 +10,7 @@ interface ProofCardProps {
   avatar: ReactNode;
   onGenerate?: () => void;
   className?: string;
+  isLoading?: boolean;
 }
 
 export const ProofCard = ({
@@ -17,6 +19,7 @@ export const ProofCard = ({
   avatar,
   onGenerate,
   className,
+  isLoading,
 }: ProofCardProps) => {
   return (
     <div
@@ -43,9 +46,13 @@ export const ProofCard = ({
       </div>
 
       {/* Action */}
-      <Button size="md" onClick={onGenerate}>
-        Generate
-      </Button>
+      {isLoading ? (
+        <Spinner />
+      ) : (
+        <Button size="md" onClick={onGenerate}>
+          Generate
+        </Button>
+      )}
     </div>
   );
 };

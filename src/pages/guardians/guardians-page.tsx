@@ -3,6 +3,7 @@ import { useState } from "react";
 import { GuardianCard } from "entities/guardian";
 import { Layout } from "pages/ui/layout";
 import { Page } from "pages/ui/page";
+import { useAztecWallet } from "shared/aztec/aztec-wallet";
 import { cn } from "shared/utils/cn";
 
 // Loom logo vectors
@@ -118,7 +119,15 @@ const GUARDIANS = [
 ];
 
 export const GuardiansPage = () => {
+  const { address } = useAztecWallet();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  const handleGetCertificate = () => {
+    window.open(
+      `https://guardian.overcast.fi/?userAddress=${address}`,
+      "_blank"
+    );
+  };
 
   return (
     <Layout withBg={false}>
@@ -149,6 +158,7 @@ export const GuardiansPage = () => {
                   "flex-1 transition-[filter,opacity] duration-200",
                   isDimmed && "opacity-50 blur-[10px]"
                 )}
+                onGetCertificate={handleGetCertificate}
                 onMouseEnter={() => setHoveredId(guardian.id)}
                 onMouseLeave={() => setHoveredId(null)}
               />
