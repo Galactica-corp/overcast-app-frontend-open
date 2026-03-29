@@ -20,6 +20,7 @@ import type {
   SendTransactionOperation,
   RegisterContractOperation,
   Operation,
+  AztecGetTxReceiptOperation,
 } from "@azguardwallet/types";
 import type { ContractArtifact } from "@aztec/aztec.js/abi";
 import type { AccountWithSecretKey } from "@aztec/aztec.js/account";

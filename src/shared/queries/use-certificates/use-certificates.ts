@@ -6,6 +6,7 @@ import type {
 import { CertificateRegistryContract } from "shared/artifacts/CertificateRegistry";
 import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
 import { SharedPXEService } from "shared/aztec/aztec-wallet/services/aztec";
+import { queuePxeCall } from "shared/aztec/aztec-wallet/utils/pxeQueue";
 import { contractsConfig } from "shared/config/contracts";
 
 import { AztecAddress } from "@aztec/aztec.js/addresses";
@@ -14,7 +15,6 @@ import { Fr } from "@aztec/aztec.js/fields";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { queryKeys } from "../queryKeys";
-import { queuePxeCall } from "./pxeQueue";
 import { registerGuardianWhitelistAsSenders } from "./register-guardian-whitelist-as-senders";
 
 /** Simulated return type of get_user_certificates_and_content (UserCertificatesPage). */
