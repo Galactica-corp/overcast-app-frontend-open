@@ -27,4 +27,5 @@ dist-ssr
 .claude/settings.local.json
 .claude/hooks/node_modules/
 
+.pnpm-store/
 .env

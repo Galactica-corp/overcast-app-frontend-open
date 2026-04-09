@@ -1,0 +1,6 @@
+.ops
+!.ops/nginx.conf
+node_modules
+.pnpm-store
+dist
+README.md
