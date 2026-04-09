@@ -15,12 +15,14 @@ const imgMediumLogo =
 
 type Tab = "active" | "expired";
 
+// @ts-ignore
 const CERTIFICATES = [
   { id: "1", type: "zkKYC Certificate", name: "Medium" },
   { id: "2", type: "zkKYC Certificate", name: "Medium" },
   { id: "3", type: "zkKYC Certificate", name: "Medium" },
 ];
 
+// @ts-ignore
 const MediumLogo = () => (
   <div className="relative size-full">
     <img

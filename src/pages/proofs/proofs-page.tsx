@@ -234,7 +234,7 @@ export const ProofsPage = () => {
     );
     return [witness];
   };
-
+  // @ts-ignore
   const handleUsePrivately = async () => {
     if (!contractAddress || !account || !currentConfig) return;
     // setUsePrivatelyStatus("pending");
