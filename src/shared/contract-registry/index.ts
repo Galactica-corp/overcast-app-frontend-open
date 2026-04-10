@@ -9,22 +9,21 @@ export type {
   UseContractReturn,
   UseContractRegistryReturn,
   IContractRegistry,
-} from './types';
+} from "./types";
 
 export type {
   ContractsConfig,
   ContractName,
   ContractTypeMap,
   ContractType,
-} from './contractTypes';
+} from "./contractTypes";
 
 export {
   createContractConfig,
   getDeployerAddress,
-  getTokenConstructorArgs,
   getContractsForConfig,
   type ArtifactOverrides,
-} from './helpers';
+} from "./helpers";
 
 // Registry class
-export { ContractRegistry } from './ContractRegistry';
+export { ContractRegistry } from "./ContractRegistry";

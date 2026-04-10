@@ -8,33 +8,7 @@ import { cn } from "shared/utils/cn";
 
 import { ShieldCheck } from "lucide-react";
 
-const imgMediumBg =
-  "http://localhost:3845/assets/3c216a228014ccfd6d1a9ebbca1516693e01451a.svg";
-const imgMediumLogo =
-  "http://localhost:3845/assets/772c916e2ea8b9098392dd7879228650444761a9.svg";
-
 type Tab = "active" | "expired";
-
-const CERTIFICATES = [
-  { id: "1", type: "zkKYC Certificate", name: "Medium" },
-  { id: "2", type: "zkKYC Certificate", name: "Medium" },
-  { id: "3", type: "zkKYC Certificate", name: "Medium" },
-];
-
-const MediumLogo = () => (
-  <div className="relative size-full">
-    <img
-      src={imgMediumBg}
-      alt=""
-      className="absolute inset-[6%] block size-[88%]"
-    />
-    <img
-      src={imgMediumLogo}
-      alt="Medium"
-      className="absolute inset-[26%_21%_27%_20%] block size-[59%]"
-    />
-  </div>
-);
 
 export const CertificatesPage = () => {
   const [tab, setTab] = useState<Tab>("active");

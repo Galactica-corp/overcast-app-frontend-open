@@ -1,0 +1,48 @@
+{
+  "network": "testnet",
+  "nodeUrl": "https://rpc.testnet.aztec-labs.com",
+  "deployer": "0x2b66338898e8c1520896ce1170027a4b764852ddab73ae50c6657ead9b396365",
+  "proverEnabled": true,
+  "deployedAt": "2026-04-10T10:47:02.810Z",
+  "certificateRegistryContract": {
+    "address": "0x1fce4e150d3864438c902a8b87234be02f72e15f66e63904da3520d4749d169a",
+    "salt": "0x1deef3c604db0209546ad4e8b87571ae5df462584e1f4ab8b9ebe282db3e3443"
+  },
+  "ageCheckRequirementContract": {
+    "address": "0x0e10111bea457f77ebeeed259d7a11e5c819870cebc4a215ece413fffac5b2e9",
+    "salt": "0x06c5cc4e10ed1be67749fc62df47ec9907023177570d8dcfdddc44f2d859ea7e"
+  },
+  "sanctionListRequirementContract": {
+    "address": "0x099ed0434937ad72bce86e8e6ec1eece6895a22a7fe2d3faa251db8fa8b1fbca",
+    "salt": "0x07aa290cce143d9d8b72088d2ed08b8713144ac42bde843a61eb9b63751ada77"
+  },
+  "basicDisclosureContract": {
+    "address": "0x25d56cef37c5d4e6ae54fa1eee823aa0fb5af30142a202e9fffd497d2eac60c7",
+    "salt": "0x2560173faa5eb7708528a4f0eaf687e33dd95e12d1762f9f599fa63dfbed17fe"
+  },
+  "shamirDisclosureContract": {
+    "address": "0x0c666ed3dacc44e65f39b2871c6efd1d5e7fc7ff6f87a4a1530af5da3b1482eb",
+    "salt": "0x0bf299d178fee7931d1c7b8502669e7b580208c67c2dd5a749b41920352e87ba"
+  },
+  "shamirDisclosureConstructorArgs": {
+    "recipientCount": 3,
+    "threshold": 2,
+    "recipients": [
+      "0x283975b880124118d6f881d79677e7df1a80a3f5726404c44167b4589c44721c",
+      "0x294f0407ab7b5e9613104083ad900b8f42d7575f139a2e17a2b6940cde90b912",
+      "0x2320c9938b3e87feb4e475413456d028572f3367e18d61e7d198d342b557f297"
+    ],
+    "participantAddresses": [
+      "0x2b66338898e8c1520896ce1170027a4b764852ddab73ae50c6657ead9b396365",
+      "0x2b66338898e8c1520896ce1170027a4b764852ddab73ae50c6657ead9b396365",
+      "0x2b66338898e8c1520896ce1170027a4b764852ddab73ae50c6657ead9b396365",
+      "0x2b66338898e8c1520896ce1170027a4b764852ddab73ae50c6657ead9b396365",
+      "0x2b66338898e8c1520896ce1170027a4b764852ddab73ae50c6657ead9b396365"
+    ]
+  },
+  "useCaseExampleContract": {
+    "address": "0x05b4ca3c00637f7be4395302eba9a8d8dfa9fd1c0207549b867e41c73fdc362e",
+    "salt": "0x274c89c47e5ac5cb72e8db59b269aaae1112bb475c0994acb5c7e9392a46e299"
+  },
+  "certificateRegistryAdminAddress": "0x283975b880124118d6f881d79677e7df1a80a3f5726404c44167b4589c44721c"
+}

@@ -50,6 +50,7 @@ export async function createExternalSignerAccount(
   signer: ExternalSigner,
   networkConfig: NetworkConfig
 ): Promise<CreateExternalSignerAccountResult> {
+  console.log(signer);
   // Connect signer if not connected
   if (!signer.isConnected()) {
     try {
@@ -78,7 +79,9 @@ export async function createExternalSignerAccount(
 
   try {
     // Get public key from signer
+    console.log("try to get getPublicKey");
     const { x, y } = await signer.getPublicKey();
+    console.log("X Y", x, y);
 
     // Create auth witness provider for transaction signing
     const authWitnessProvider = signer.createAuthWitnessProvider(
@@ -94,17 +97,22 @@ export async function createExternalSignerAccount(
 
     // Derive secret key and salt from signer
     const secretKeyBuffer = await signer.deriveSecretKey();
-    const secretKey = await poseidon2Hash([Fr.fromBuffer(secretKeyBuffer)]);
+    const secretKeyInput = Fr.fromBufferReduce(secretKeyBuffer);
+    const secretKey = await poseidon2Hash([secretKeyInput]);
+    console.log("derived secret key");
     const salt = Fr.fromBuffer(signer.deriveSalt());
 
     // Create account manager
     const wallet = pxeInstance.wallet;
+    console.log("try to get accountManager");
     const accountManager = await AccountManager.create(
       wallet,
       secretKey,
       accountContract,
       salt
     );
+
+    console.log("accountManager: ", accountManager);
 
     // Get account and register with PXE
     const account = await accountManager.getAccount();

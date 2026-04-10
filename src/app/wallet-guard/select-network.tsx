@@ -7,7 +7,7 @@ import { useAztecWallet } from "shared/aztec/aztec-wallet";
 import { useNetworkOptions } from "shared/aztec/aztec-wallet/store/network";
 import { useTheme } from "shared/providers/theme";
 
-import { CodeXml, FlaskConical } from "lucide-react";
+import { BookCheck, CodeXml, FlaskConical, Rocket } from "lucide-react";
 
 const lightScreenshot = "/connect-page-bg-light.png";
 const darkScreenshot = "/connect-page-bg-dark.png";
@@ -53,27 +53,43 @@ export const SelectNetwork = ({ onContinue }: SelectNetworkProps) => {
 
             {/* Network cards */}
             <div className="flex flex-col gap-3">
-              {networkOptions.map((option) => (
-                <ConnectionCard
-                  key={option.value}
-                  name={option.label}
-                  description={option.description}
-                  isLoading={false}
-                  icon={
-                    option.value === "devnet" ? (
+              {networkOptions.map((option) => {
+                const icon = (
+                  <>
+                    {option.value === "devnet" && (
                       <CodeXml className="size-6" />
-                    ) : (
+                    )}
+                    {option.value === "mainnet" && (
+                      <Rocket className="size-6" />
+                    )}
+                    {option.value === "sandbox" && (
                       <FlaskConical className="size-6" />
-                    )
-                  }
-                  onClick={
-                    !option.disabled
-                      ? () => handleContinue(option.value)
-                      : undefined
-                  }
-                  className={option.disabled ? "cursor-not-allowed opacity-50" : undefined}
-                />
-              ))}
+                    )}
+                    {option.value === "testnet" && (
+                      <BookCheck className="size-6" />
+                    )}
+                  </>
+                );
+                return (
+                  <ConnectionCard
+                    key={option.value}
+                    name={option.label}
+                    description={option.description}
+                    isLoading={false}
+                    icon={icon}
+                    onClick={
+                      !option.disabled
+                        ? () => handleContinue(option.value)
+                        : undefined
+                    }
+                    className={
+                      option.disabled
+                        ? "cursor-not-allowed opacity-50"
+                        : undefined
+                    }
+                  />
+                );
+              })}
             </div>
           </div>
         </div>

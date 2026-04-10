@@ -9,16 +9,16 @@ import {
   AztecWalletProvider,
   createAztecWalletConfig,
   ConnectButton,
-} from './aztec-wallet';
+} from "./aztec-wallet";
 
 const config = createAztecWalletConfig({
-  networks: [{ name: 'devnet', nodeUrl: 'https://devnet.aztec.network' }],
+  networks: [{ name: "devnet", nodeUrl: "https://devnet.aztec.network" }],
   walletGroups: {
     embedded: true,
-    evmWallets: ['metamask', 'rabby'],
-    aztecWallets: ['azguard'],
+    evmWallets: ["metamask", "rabby"],
+    aztecWallets: ["azguard"],
   },
-  showNetworkPicker: 'full',
+  showNetworkPicker: "full",
 });
 
 function App() {
@@ -36,21 +36,21 @@ function App() {
 createAztecWalletConfig({
   // Required: Available networks
   networks: [
-    { name: 'devnet', nodeUrl: 'https://devnet.aztec.network' },
-    { name: 'sandbox', nodeUrl: 'http://localhost:8080' },
+    { name: "devnet", nodeUrl: "https://devnet.aztec.network" },
+    { name: "sandbox", nodeUrl: "http://localhost:8080" },
   ],
 
   // Required: Wallet types to enable
   walletGroups: {
     embedded: true, // App-managed wallet (keys in localStorage)
-    evmWallets: ['metamask', 'rabby'], // EVM wallets as signers
-    aztecWallets: ['azguard'], // Browser extension wallets
+    evmWallets: ["metamask", "rabby"], // EVM wallets as signers
+    aztecWallets: ["azguard"], // Browser extension wallets
   },
 
   // Optional
-  defaultNetwork: 'devnet', // First network if not specified
-  showNetworkPicker: 'full' | 'compact', // Show network picker in ConnectButton
-  modal: { title: '...', subtitle: '...' },
+  defaultNetwork: "devnet", // First network if not specified
+  showNetworkPicker: "full" | "compact", // Show network picker in ConnectButton
+  modal: { title: "...", subtitle: "..." },
   onConnect: (account) => {},
   onDisconnect: () => {},
   onError: (error) => {},
@@ -108,7 +108,7 @@ import {
   useConnectModal,
   useAccountModal,
   useNetworkModal,
-} from './aztec-wallet';
+} from "./aztec-wallet";
 
 const { open, close, isOpen } = useConnectModal();
 const { open: openAccount } = useAccountModal();
@@ -120,7 +120,7 @@ const { open: openNetwork } = useNetworkModal();
 Check if an EVM wallet extension is installed:
 
 ```tsx
-const isMetaMaskInstalled = useIsEvmWalletInstalled('io.metamask');
+const isMetaMaskInstalled = useIsEvmWalletInstalled("io.metamask");
 ```
 
 ## Type Guards
@@ -128,7 +128,7 @@ const isMetaMaskInstalled = useIsEvmWalletInstalled('io.metamask');
 For working with different connector types:
 
 ```tsx
-import { hasAppManagedPXE, isEmbeddedConnector } from './aztec-wallet';
+import { hasAppManagedPXE, isEmbeddedConnector } from "./aztec-wallet";
 
 const { connector } = useAztecWallet();
 
@@ -184,7 +184,7 @@ function EVMWalletFlow() {
   const { isConnected, needsSigner, signer, connect } = useAztecWallet();
 
   if (!isConnected) {
-    return <button onClick={() => connect('metamask')}>Connect</button>;
+    return <button onClick={() => connect("metamask")}>Connect</button>;
   }
 
   if (needsSigner) {
@@ -221,6 +221,6 @@ Internal modules are available via deep imports but are **not part of the stable
 
 ```tsx
 // ⚠️ Use at your own risk - may change without notice
-import { getWalletStore } from './aztec-wallet/store/wallet';
-import { SharedPXEService } from './aztec-wallet/services/aztec/pxe';
+import { getWalletStore } from "./aztec-wallet/store/wallet";
+import { SharedPXEService } from "./aztec-wallet/services/aztec/pxe";
 ```

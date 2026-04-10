@@ -28,8 +28,6 @@ export interface ShamirDisclosureConstructorArgs {
 export interface DeploymentConfig {
   network: NetworkType;
   nodeUrl: string;
-  dripperContract: ContractDeployment;
-  tokenContract: ContractDeployment;
   /** Set by root yarn deploy (scripts/deploy_contract.ts) */
   certificateRegistryContract?: ContractDeployment;
   /** Set by root yarn deploy (scripts/deploy_contract.ts) */
@@ -63,11 +61,7 @@ export const PLACEHOLDER_SALT =
  * Check if a deployment config has valid (non-placeholder) contract addresses
  */
 export const isDeploymentValid = (config: DeploymentConfig): boolean => {
-  return (
-    config.dripperContract.address !== PLACEHOLDER_ADDRESS &&
-    config.tokenContract.address !== PLACEHOLDER_ADDRESS &&
-    config.deployer !== PLACEHOLDER_ADDRESS
-  );
+  return config.deployer !== PLACEHOLDER_ADDRESS;
 };
 
 /**
@@ -77,14 +71,6 @@ export const isDeploymentValid = (config: DeploymentConfig): boolean => {
 export const DEFAULT_SANDBOX_DEPLOYMENT: DeploymentConfig = {
   network: "sandbox",
   nodeUrl: NETWORK_URLS.sandbox,
-  dripperContract: {
-    address: PLACEHOLDER_ADDRESS,
-    salt: PLACEHOLDER_SALT,
-  },
-  tokenContract: {
-    address: PLACEHOLDER_ADDRESS,
-    salt: PLACEHOLDER_SALT,
-  },
   certificateRegistryContract: {
     address: PLACEHOLDER_ADDRESS,
     salt: PLACEHOLDER_SALT,
@@ -133,14 +119,96 @@ export const DEFAULT_SANDBOX_DEPLOYMENT: DeploymentConfig = {
 export const DEFAULT_DEVNET_DEPLOYMENT: DeploymentConfig = {
   network: "devnet",
   nodeUrl: NETWORK_URLS.devnet,
-  dripperContract: {
+  certificateRegistryContract: {
     address: PLACEHOLDER_ADDRESS,
     salt: PLACEHOLDER_SALT,
   },
-  tokenContract: {
+  ageCheckRequirementContract: {
     address: PLACEHOLDER_ADDRESS,
     salt: PLACEHOLDER_SALT,
   },
+  sanctionListRequirementContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  basicDisclosureContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  shamirDisclosureContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  shamirDisclosureConstructorArgs: {
+    recipientCount: 0,
+    threshold: 0,
+    recipients: [PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS],
+    participantAddresses: [
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+    ],
+  },
+  useCaseExampleContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  certificateRegistryAdminAddress: PLACEHOLDER_ADDRESS,
+  deployer: PLACEHOLDER_ADDRESS,
+  proverEnabled: true,
+  deployedAt: "",
+};
+
+export const DEFAULT_TESTNET_DEPLOYMENT: DeploymentConfig = {
+  network: "testnet",
+  nodeUrl: NETWORK_URLS.testnet,
+  certificateRegistryContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  ageCheckRequirementContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  sanctionListRequirementContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  basicDisclosureContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  shamirDisclosureContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  shamirDisclosureConstructorArgs: {
+    recipientCount: 0,
+    threshold: 0,
+    recipients: [PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS],
+    participantAddresses: [
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+      PLACEHOLDER_ADDRESS,
+    ],
+  },
+  useCaseExampleContract: {
+    address: PLACEHOLDER_ADDRESS,
+    salt: PLACEHOLDER_SALT,
+  },
+  certificateRegistryAdminAddress: PLACEHOLDER_ADDRESS,
+  deployer: PLACEHOLDER_ADDRESS,
+  proverEnabled: true,
+  deployedAt: "",
+};
+
+export const DEFAULT_MAINNET_DEPLOYMENT: DeploymentConfig = {
+  network: "mainnet",
+  nodeUrl: NETWORK_URLS.mainnet,
   certificateRegistryContract: {
     address: PLACEHOLDER_ADDRESS,
     salt: PLACEHOLDER_SALT,

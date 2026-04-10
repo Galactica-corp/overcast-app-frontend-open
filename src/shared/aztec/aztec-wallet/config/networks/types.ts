@@ -31,10 +31,6 @@ export interface NetworkConfig {
   description: string;
   nodeUrl: string;
   deployerAddress: string;
-  dripperContractAddress: string;
-  dripperDeploymentSalt: string;
-  tokenContractAddress: string;
-  tokenDeploymentSalt: string;
   certificateRegistryContractAddress: string;
   certificateRegistryDeploymentSalt: string;
   /** Admin address used in Certificate Registry constructor (synced from deploy script) */

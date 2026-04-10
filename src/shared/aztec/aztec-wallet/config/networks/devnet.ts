@@ -28,8 +28,6 @@ export const DEVNET_CONFIG: NetworkConfig = {
   displayName: "Devnet",
   description: "Public development network for testing with real tokens",
   nodeUrl: deployment.nodeUrl,
-  dripperContractAddress: deployment.dripperContract.address,
-  tokenContractAddress: deployment.tokenContract.address,
   certificateRegistryContractAddress:
     certRegistry?.address ?? PLACEHOLDER_ADDRESS,
   certificateRegistryDeploymentSalt: certRegistry?.salt ?? PLACEHOLDER_SALT,
@@ -70,8 +68,6 @@ export const DEVNET_CONFIG: NetworkConfig = {
   useCaseExampleContractAddress: useCaseExample?.address ?? PLACEHOLDER_ADDRESS,
   useCaseExampleDeploymentSalt: useCaseExample?.salt ?? PLACEHOLDER_SALT,
   deployerAddress: deployment.deployer,
-  dripperDeploymentSalt: deployment.dripperContract.salt,
-  tokenDeploymentSalt: deployment.tokenContract.salt,
   proverEnabled: deployment.proverEnabled,
   isTestnet: true,
   feePaymentContracts: {

@@ -16,76 +16,36 @@ import { toast } from "shared/ui/toast";
 import { Contract } from "@aztec/aztec.js/contracts";
 import { Fr } from "@aztec/aztec.js/fields";
 import { AztecAddress } from "@aztec/stdlib/aztec-address";
-
-const imgAvatars =
-  "http://localhost:3845/assets/8304aa6bed7b296502d4b940c0ad232534994d3b.png";
-
-const KycAvatar = () => (
-  <div className="relative size-full overflow-hidden rounded-[10px]">
-    <img
-      alt=""
-      className="absolute max-w-none"
-      style={{
-        width: "470.66%",
-        height: "313.78%",
-        left: "-32.38%",
-        top: "-22.89%",
-      }}
-      src={imgAvatars}
-    />
-  </div>
-);
-
-const AdultAvatar = () => (
-  <div className="relative size-full overflow-hidden rounded-[10px]">
-    <img
-      alt=""
-      className="absolute max-w-none"
-      style={{
-        width: "470.66%",
-        height: "313.78%",
-        left: "-136.13%",
-        top: "-22.89%",
-      }}
-      src={imgAvatars}
-    />
-  </div>
-);
-
-const SanctionAvatar = () => (
-  <div className="relative size-full overflow-hidden rounded-[10px]">
-    <img
-      alt=""
-      className="absolute max-w-none"
-      style={{
-        width: "470.66%",
-        height: "313.78%",
-        left: "-344.65%",
-        top: "-22.89%",
-      }}
-      src={imgAvatars}
-    />
-  </div>
-);
+import {
+  CalendarSearch,
+  FileSearchCorner,
+  UserRoundSearch,
+} from "lucide-react";
 
 const PROOFS = [
   {
     id: "1",
     title: "KYC Proof",
     subtitle: "ZK Certificate proof",
-    avatar: <KycAvatar />,
+    avatar: (
+      <UserRoundSearch className="text-base-black dark:text-base-white size-7" />
+    ),
   },
   {
     id: "2",
     title: "Adult Proof",
     subtitle: "ZK Certificate proof",
-    avatar: <AdultAvatar />,
+    avatar: (
+      <CalendarSearch className="text-base-black dark:text-base-white size-7" />
+    ),
   },
   {
     id: "3",
     title: "Not on sanction lists",
     subtitle: "ZK Certificate proof",
-    avatar: <SanctionAvatar />,
+    avatar: (
+      <FileSearchCorner className="text-base-black dark:text-base-white size-7" />
+    ),
   },
 ];
 
@@ -235,41 +195,41 @@ export const ProofsPage = () => {
     return [witness];
   };
 
-  const handleUsePrivately = async () => {
-    if (!contractAddress || !account || !currentConfig) return;
-    // setUsePrivatelyStatus("pending");
-    const nonce = Fr.random();
-    try {
-      const authWitnesses = await createCertificateCheckAuthWitness(
-        nonce,
-        currentConfig.ageCheckRequirementContractAddress,
-        currentConfig.basicDisclosureContractAddress
-      );
-      const result = await writeContract({
-        contract: UseCaseExampleContract,
-        address: contractAddress,
-        functionName: "use_privately",
-        args: [nonce],
-        feePaymentMethod,
-        authWitnesses,
-      });
-      if (result.success) {
-        console.log("sucess", result);
-        // setUsePrivatelyStatus("success");
-        // success("Use case executed", "use_privately completed successfully");
-      } else {
-        // setUsePrivatelyStatus("idle");
-        // toastError("Failed", result.error ?? "Unknown error");
-      }
-    } catch (err) {
-      console.error(err);
-      // setUsePrivatelyStatus("idle");
-      // toastError(
-      //   "Failed",
-      //   err instanceof Error ? err.message : "Unknown error"
-      // );
-    }
-  };
+  // const handleUsePrivately = async () => {
+  //   if (!contractAddress || !account || !currentConfig) return;
+  //   // setUsePrivatelyStatus("pending");
+  //   const nonce = Fr.random();
+  //   try {
+  //     const authWitnesses = await createCertificateCheckAuthWitness(
+  //       nonce,
+  //       currentConfig.ageCheckRequirementContractAddress,
+  //       currentConfig.basicDisclosureContractAddress
+  //     );
+  //     const result = await writeContract({
+  //       contract: UseCaseExampleContract,
+  //       address: contractAddress,
+  //       functionName: "use_privately",
+  //       args: [nonce],
+  //       feePaymentMethod,
+  //       authWitnesses,
+  //     });
+  //     if (result.success) {
+  //       console.log("sucess", result);
+  //       // setUsePrivatelyStatus("success");
+  //       // success("Use case executed", "use_privately completed successfully");
+  //     } else {
+  //       // setUsePrivatelyStatus("idle");
+  //       // toastError("Failed", result.error ?? "Unknown error");
+  //     }
+  //   } catch (err) {
+  //     console.error(err);
+  //     // setUsePrivatelyStatus("idle");
+  //     // toastError(
+  //     //   "Failed",
+  //     //   err instanceof Error ? err.message : "Unknown error"
+  //     // );
+  //   }
+  // };
 
   const handleSanctionLists = async () => {
     const sanctionListAddress =

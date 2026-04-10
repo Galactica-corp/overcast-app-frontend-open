@@ -6,6 +6,8 @@ import { create } from "zustand";
 import {
   SANDBOX_CONFIG,
   DEVNET_CONFIG,
+  TESTNET_CONFIG,
+  MAINNET_CONFIG,
   type NetworkConfig,
 } from "../../config/networks";
 import { isValidConfig } from "../../utils";
@@ -17,6 +19,8 @@ const STORAGE_KEY = "aztec-wallet-network";
 const BASE_CONFIGS: Record<AztecNetwork, NetworkConfig> = {
   sandbox: SANDBOX_CONFIG,
   devnet: DEVNET_CONFIG,
+  testnet: TESTNET_CONFIG,
+  mainnet: MAINNET_CONFIG,
 };
 
 type State = {

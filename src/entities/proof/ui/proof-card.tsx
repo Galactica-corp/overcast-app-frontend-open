@@ -31,7 +31,7 @@ export const ProofCard = ({
       )}
     >
       {/* Avatar */}
-      <div className="size-12 shrink-0 overflow-hidden rounded-[10px]">
+      <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-[10px]">
         {avatar}
       </div>
 

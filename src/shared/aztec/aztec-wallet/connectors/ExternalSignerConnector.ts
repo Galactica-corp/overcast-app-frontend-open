@@ -5,21 +5,22 @@
  * Self-contained: creates and manages its own signer internally.
  */
 
-import type { AccountWithSecretKey } from '@aztec/aztec.js/account';
-import type { SponsoredFeePaymentMethod } from '@aztec/aztec.js/fee';
-import type { Wallet } from '@aztec/aztec.js/wallet';
-import type { PXE } from '@aztec/pxe/server';
-import { SharedPXEService } from '../services/aztec/pxe';
-import { getEVMWalletService } from '../services/evm';
-import { createEVMSigner } from '../signers';
-import { getNetworkStore } from '../store/network';
-import { getWalletStore } from '../store/wallet';
-import { WalletType, ExternalSignerType } from '../types/aztec';
-import type { ExternalSigner } from '../signers/types';
+import type { ExternalSigner } from "../signers/types";
 import type {
   ExternalSignerWalletConnector,
   ConnectorStatus,
-} from '../types/walletConnector';
+} from "../types/walletConnector";
+import type { AccountWithSecretKey } from "@aztec/aztec.js/account";
+import type { SponsoredFeePaymentMethod } from "@aztec/aztec.js/fee";
+import type { Wallet } from "@aztec/aztec.js/wallet";
+import type { PXE } from "@aztec/pxe/server";
+
+import { SharedPXEService } from "../services/aztec/pxe";
+import { getEVMWalletService } from "../services/evm";
+import { createEVMSigner } from "../signers";
+import { getNetworkStore } from "../store/network";
+import { getWalletStore } from "../store/wallet";
+import { WalletType, ExternalSignerType } from "../types/aztec";
 
 interface ExternalSignerConnectorConfig {
   id?: string;
@@ -56,9 +57,9 @@ export class ExternalSignerConnector implements ExternalSignerWalletConnector {
   private getDefaultLabel(signerType: ExternalSignerType): string {
     switch (signerType) {
       case ExternalSignerType.EVM_WALLET:
-        return 'EVM Wallet';
+        return "EVM Wallet";
       default:
-        return 'External Wallet';
+        return "External Wallet";
     }
   }
 
@@ -85,10 +86,10 @@ export class ExternalSignerConnector implements ExternalSignerWalletConnector {
 
     const status =
       isExternalSigner && !isThisConnectorConnected
-        ? 'disconnected'
+        ? "disconnected"
         : isExternalSigner
           ? state.status
-          : 'disconnected';
+          : "disconnected";
 
     const signer = this.getSigner();
 
@@ -142,7 +143,7 @@ export class ExternalSignerConnector implements ExternalSignerWalletConnector {
     const config = getNetworkStore().currentConfig;
     const instance = SharedPXEService.getExistingInstance(config.name);
     if (!instance) {
-      throw new Error('PXE not initialized');
+      throw new Error("PXE not initialized");
     }
     return instance.getSponsoredFeePaymentMethod();
   }
