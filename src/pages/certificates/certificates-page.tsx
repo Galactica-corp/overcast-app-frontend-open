@@ -64,15 +64,6 @@ export const CertificatesPage = () => {
               You have no certificates
             </div>
           )}
-          {/* {CERTIFICATES.map((cert) => (
-            <CertificateCard
-              key={cert.id}
-              type={cert.type}
-              name={cert.name}
-              className="flex-1"
-              logo={<MediumLogo />}
-            />
-          ))} */}
         </div>
       </Page>
     </Layout>
