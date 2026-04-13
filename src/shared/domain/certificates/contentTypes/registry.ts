@@ -1,10 +1,11 @@
-import { normalizeFieldString } from '../decoder';
-import { kycContentTypeHandler } from './kyc';
 import type { CertificateContentSection, ContentNoteData } from '../types';
 import type {
   CertificateContentTypeHandler,
   CertificateContentViewInput,
 } from './types';
+
+import { normalizeFieldString } from '../decoder';
+import { kycContentTypeHandler } from './kyc';
 
 const handlers: CertificateContentTypeHandler[] = [kycContentTypeHandler];
 

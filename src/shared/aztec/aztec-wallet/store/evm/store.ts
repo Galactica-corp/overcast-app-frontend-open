@@ -1,3 +1,6 @@
+import type { EIP6963ProviderDetail } from '../../types/evm';
+import type { Hex } from 'viem';
+
 /**
  * EVM Wallet Store
  *
@@ -5,8 +8,6 @@
  * Actions like connect/disconnect stay in the provider as they need service access.
  */
 import { create } from 'zustand';
-import type { EIP6963ProviderDetail } from '../../types/evm';
-import type { Hex } from 'viem';
 
 type State = {
   address: Hex | null;

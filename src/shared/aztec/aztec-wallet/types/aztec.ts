@@ -1,6 +1,6 @@
+import type { CaipAccount } from '@azguardwallet/types';
 import type { AccountWithSecretKey } from '@aztec/aztec.js/account';
 import type { Fr } from '@aztec/aztec.js/fields';
-import type { CaipAccount } from '@azguardwallet/types';
 
 // ============================================================================
 // STORAGE SERVICE INTERFACES

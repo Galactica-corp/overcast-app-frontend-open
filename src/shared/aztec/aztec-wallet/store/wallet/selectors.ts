@@ -1,4 +1,5 @@
 import { useShallow } from 'zustand/react/shallow';
+
 import { useWalletStore } from './store';
 
 export const useWalletView = () =>

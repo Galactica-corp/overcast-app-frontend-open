@@ -1,5 +1,3 @@
-import { AzguardClient } from '@azguardwallet/client';
-import { SUPPORTED_CHAINS } from '../../config/networks/constants';
 import type { AzguardWalletState } from '../../types/azguard';
 import type {
   CaipAccount,
@@ -8,6 +6,10 @@ import type {
   Operation,
   OperationResult,
 } from '@azguardwallet/types';
+
+import { AzguardClient } from '@azguardwallet/client';
+
+import { SUPPORTED_CHAINS } from '../../config/networks/constants';
 
 // Timeout constants to prevent indefinite hangs when wallet is locked
 const CONNECTION_TIMEOUT_MS = 60_000; // 60 seconds for user to unlock and approve

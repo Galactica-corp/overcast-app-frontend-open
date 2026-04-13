@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+
 import { getEIP6963Service, type EIP6963Service } from '../services/evm';
 import { getEVMStore } from '../store/evm';
 

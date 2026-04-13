@@ -1,5 +1,6 @@
-import { Fr } from '@aztec/aztec.js/fields';
 import type { AccountCredentials } from '../types/aztec';
+
+import { Fr } from '@aztec/aztec.js/fields';
 
 const getEnv = () =>
   (

@@ -1,7 +1,8 @@
 import type { AuthWitnessProvider } from '@aztec/aztec.js/account';
+import type { Hex, WalletClient } from 'viem';
+
 import { Fr } from '@aztec/aztec.js/fields';
 import { AuthWitness } from '@aztec/stdlib/auth-witness';
-import type { Hex, WalletClient } from 'viem';
 
 /**
  * AuthWitnessProvider that uses MetaMask's personal_sign for creating auth witnesses.

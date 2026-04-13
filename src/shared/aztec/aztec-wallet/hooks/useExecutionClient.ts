@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
-import { useFeePaymentStore } from '../store/feePayment';
+
 import { createWalletExecutionClient } from '../client/createExecutionClient';
+import { useFeePaymentStore } from '../store/feePayment';
 import { useAztecWallet } from './useAztecWallet';
 
 export const useAztecExecutionClient = () => {
