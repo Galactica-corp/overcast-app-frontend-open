@@ -6,6 +6,7 @@ import { TxStatus } from "@aztec/stdlib/tx";
 
 import { AccountDeploymentError } from "./errors";
 import { ContractInitializationStatus } from '@aztec/aztec.js/wallet';
+import { NO_FROM } from "@aztec/aztec.js/account";
 
 export interface DeployAccountOptions {
   /** Timeout in seconds for deployment transaction */
@@ -67,7 +68,7 @@ export async function deployAccountIfNotExists(
     console.log("[deploy-account] Sending deploy tx...");
 
     await deployMethod.send({
-      from: AztecAddress.ZERO,
+      from: NO_FROM,
       fee: { paymentMethod },
       skipClassPublication: opts.skipClassPublication,
       skipInstancePublication: opts.skipInstancePublication,
