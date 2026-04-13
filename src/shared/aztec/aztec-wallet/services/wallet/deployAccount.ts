@@ -5,6 +5,7 @@ import { AztecAddress } from "@aztec/aztec.js/addresses";
 import { TxStatus } from "@aztec/stdlib/tx";
 
 import { AccountDeploymentError } from "./errors";
+import { ContractInitializationStatus } from '@aztec/aztec.js/wallet';
 
 export interface DeployAccountOptions {
   /** Timeout in seconds for deployment transaction */
@@ -52,10 +53,10 @@ export async function deployAccountIfNotExists(
       await pxeInstance.wallet.getContractMetadata(accountAddress);
     console.log(
       "[deploy-account] Contract initialized:",
-      metadata.isContractInitialized
+      metadata.initializationStatus === ContractInitializationStatus.INITIALIZED
     );
 
-    if (metadata.isContractInitialized) {
+    if (metadata.initializationStatus === ContractInitializationStatus.INITIALIZED) {
       return { deployed: false, address: accountAddress };
     }
 
