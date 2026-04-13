@@ -4,7 +4,7 @@
  * Handles registration of fee payment contracts with PXE.
  */
 
-import { MeteredContractArtifact } from '@defi-wonderland/aztec-fee-payment/artifacts';
+// import { MeteredContractArtifact } from '@wonderland/aztec-fee-payment';
 import type { ContractArtifact } from '@aztec/aztec.js/abi';
 import { AztecAddress } from '@aztec/aztec.js/addresses';
 import { Fr } from '@aztec/aztec.js/fields';
@@ -50,17 +50,17 @@ export class FeePaymentRegister {
       },
     ];
 
-    if (feePaymentConfig?.metered?.address) {
-      fpcsToRegister.push({
-        name: 'metered',
-        artifact: MeteredContractArtifact,
-        salt: Fr.fromString(feePaymentConfig.metered.salt ?? '1337'),
-        deployer: feePaymentConfig.metered.deployer
-          ? AztecAddress.fromString(feePaymentConfig.metered.deployer)
-          : AztecAddress.ZERO,
-        expectedAddress: feePaymentConfig.metered.address,
-      });
-    }
+    // if (feePaymentConfig?.metered?.address) {
+    //   fpcsToRegister.push({
+    //     name: 'metered',
+    //     artifact: MeteredContractArtifact,
+    //     salt: Fr.fromString(feePaymentConfig.metered.salt ?? '1337'),
+    //     deployer: feePaymentConfig.metered.deployer
+    //       ? AztecAddress.fromString(feePaymentConfig.metered.deployer)
+    //       : AztecAddress.ZERO,
+    //     expectedAddress: feePaymentConfig.metered.address,
+    //   });
+    // }
 
     for (const fpc of fpcsToRegister) {
       await this.registerFPC(pxe, fpc);
