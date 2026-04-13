@@ -5,7 +5,6 @@
  */
 
 import type { DeployedContractConfig } from '../../../config/networks/types';
-// import { MeteredContractArtifact } from '@wonderland/aztec-fee-payment';
 import type { ContractArtifact } from '@aztec/aztec.js/abi';
 import type { PXE } from '@aztec/pxe/server';
 
