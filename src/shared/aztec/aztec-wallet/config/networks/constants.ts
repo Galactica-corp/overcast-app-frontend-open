@@ -8,7 +8,6 @@
  */
 export const NETWORK_URLS = {
   sandbox: "http://localhost:8080",
-  devnet: "https://v4-devnet-2.aztec-labs.com",
   testnet: "https://rpc.testnet.aztec-labs.com",
   mainnet: "https://aztec-mainnet.drpc.org",
 } as const;
@@ -16,8 +15,7 @@ export const NETWORK_URLS = {
 /**
  * Default artifact registry URL for fetching contract artifacts
  */
-export const DEFAULT_ARTIFACT_REGISTRY_URL =
-  "https://devnet.aztec-registry.xyz";
+export const DEFAULT_ARTIFACT_REGISTRY_URL = "";
 
 /** Resolved registry URL (env override or default). */
 export const ARTIFACT_REGISTRY_URL: string =
@@ -31,7 +29,7 @@ export type NetworkType = keyof typeof NETWORK_URLS;
 /**
  * Supported Aztec network identifiers
  */
-export type AztecNetwork = "sandbox" | "devnet" | "testnet" | "mainnet";
+export type AztecNetwork = "sandbox" | "testnet" | "mainnet";
 
 /**
  * Default network used when none is specified
@@ -49,7 +47,6 @@ export type AztecChainId = `aztec:${number}`;
  */
 export const CHAIN_IDS: Record<AztecNetwork, AztecChainId> = {
   sandbox: "aztec:0",
-  devnet: "aztec:1647720761",
   testnet: "aztec:4127419662",
   mainnet: "aztec:2934756905",
 };
@@ -59,7 +56,6 @@ export const CHAIN_IDS: Record<AztecNetwork, AztecChainId> = {
  */
 export const NETWORK_NAMES: Record<AztecNetwork, string> = {
   sandbox: "Local Network",
-  devnet: "Devnet",
   testnet: "Testnet",
   mainnet: "Mainnet",
 };
@@ -69,7 +65,6 @@ export const NETWORK_NAMES: Record<AztecNetwork, string> = {
  */
 export const CHAIN_ID_TO_NETWORK: Record<string, AztecNetwork> = {
   "0": "sandbox",
-  "1647720761": "devnet",
   "4127419662": "testnet",
   "2934756905": "mainnet",
 };
@@ -90,5 +85,5 @@ export const getNetworkUrl = (network: NetworkType): string => {
  * Get the chain ID for a network name
  */
 export const getChainId = (network: string): AztecChainId => {
-  return CHAIN_IDS[network as AztecNetwork] ?? CHAIN_IDS.devnet;
+  return CHAIN_IDS[network as AztecNetwork] ?? CHAIN_IDS.testnet;
 };

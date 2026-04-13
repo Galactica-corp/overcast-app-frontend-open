@@ -9,7 +9,7 @@ import { cn } from "shared/utils/cn";
 import { truncateAddress } from "shared/utils/truncate-address";
 
 import avatarSrc from "shared/assets/avatar.png";
-import devnetSrc from "shared/assets/dev.png";
+import networkIconSrc from "shared/assets/dev.png";
 
 const renderIcon = (src: string, alt: string): ReactNode => {
   return <img className="size-4 shrink-0" src={src} alt={alt} />;
@@ -35,7 +35,7 @@ export const Controls = (props: Props) => {
     const option: SelectOption = {
       label: network.displayName ?? network.name,
       value: network.name,
-      icon: renderIcon(devnetSrc, network.name),
+      icon: renderIcon(networkIconSrc, network.name),
     };
     return option;
   });
@@ -56,7 +56,7 @@ export const Controls = (props: Props) => {
         options={networkOptions}
         value={networkName}
         onValueChange={handleSwitchNetwork}
-        triggerIcon={renderIcon(devnetSrc, currentConfig.name)}
+        triggerIcon={renderIcon(networkIconSrc, currentConfig.name)}
       />
       <Button
         variant="ghost"
