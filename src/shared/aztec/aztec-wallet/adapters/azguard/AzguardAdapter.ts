@@ -20,7 +20,6 @@ import type {
   SendTransactionOperation,
   RegisterContractOperation,
   Operation,
-  AztecGetTxReceiptOperation,
 } from "@azguardwallet/types";
 import type { ContractArtifact } from "@aztec/aztec.js/abi";
 import type { AccountWithSecretKey } from "@aztec/aztec.js/account";
@@ -65,9 +64,8 @@ const AZGUARD_METHODS = [
   "register_contract",
   "send_transaction",
   "simulate_views",
-  "simulate_utility",
-  "add_private_authwit",
   "call",
+  "add_private_authwit",
 ] as const;
 
 const buildDappMetadata = () => ({
@@ -156,12 +154,13 @@ export class AzguardAdapter implements IBrowserWalletAdapter {
         return azguardOp;
       }
       case "aztec_getTxReceipt": {
-        const azguardOp: AztecGetTxReceiptOperation = {
+        // Not part of @azguardwallet/types Operation union (v0.9.0), but some
+        // connectors may implement this custom method. We pass it through.
+        return {
           kind: "aztec_getTxReceipt",
           chain: op.chain as CaipChain,
           txHash: op.txHash,
-        };
-        return azguardOp;
+        } as unknown as Operation;
       }
       case "register_contract": {
         const azguardOp: RegisterContractOperation = {
