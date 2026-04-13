@@ -3,7 +3,6 @@ import type {
   ContentNoteData,
 } from "shared/domain/certificates";
 
-import { CertificateRegistryContract } from "shared/artifacts/CertificateRegistry";
 import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
 import { SharedPXEService } from "shared/aztec/aztec-wallet/services/aztec";
 import { queuePxeCall } from "shared/aztec/aztec-wallet/utils/pxeQueue";
@@ -143,6 +142,9 @@ export const useCertificates = (
         }
 
         console.log("registeredInstance", registeredInstance);
+
+        // Load contract artifact dynamically
+        const { CertificateRegistryContract } = await import("shared/artifacts/CertificateRegistry");
 
         if (!registeredInstance) {
           const deployParams =

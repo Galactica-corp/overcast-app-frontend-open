@@ -133,8 +133,13 @@ export function useContractRegistration<K extends ContractName>(
         if (instance && definition) {
           hasCreatedContract.current = true;
           try {
+            // Resolve artifact if it's a lazy loader function
+            const artifact = typeof definition.artifact === "function"
+              ? await definition.artifact()
+              : definition.artifact;
+
             const callableContract = await queuePxeCall(async () =>
-              Contract.at(instance.address, definition.artifact, wallet)
+              Contract.at(instance.address, artifact, wallet)
             );
             console.log(
               `[useContractRegistration:${String(name)}] ✅ Callable contract created`

@@ -3,9 +3,6 @@ import type { AuthWitness } from "@aztec/stdlib/auth-witness";
 import { ProofCard } from "entities/proof";
 import { Layout } from "pages/ui/layout";
 import { Page } from "pages/ui/page";
-import { CertificateRegistryContract } from "shared/artifacts/CertificateRegistry";
-import { ShamirDisclosureContract } from "shared/artifacts/ShamirDisclosure";
-import { UseCaseExampleContract } from "shared/artifacts/UseCaseExample";
 import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
 import { contractsConfig } from "shared/config/contracts";
 import { useContractRegistry } from "shared/context";
@@ -91,8 +88,13 @@ export const ProofsPage = () => {
       // Continue with registration attempt.
     }
 
-    const { getContractInstanceFromInstantiationParams } =
-      await import("@aztec/aztec.js/contracts");
+    const [
+      { getContractInstanceFromInstantiationParams },
+      { ShamirDisclosureContract }
+    ] = await Promise.all([
+      import("@aztec/aztec.js/contracts"),
+      import("shared/artifacts/ShamirDisclosure")
+    ]);
 
     const constructorArgs = currentConfig.shamirDisclosureConstructorArgs;
     const hasConstructorData =
@@ -163,6 +165,8 @@ export const ProofsPage = () => {
     const certRegistryAddress =
       contractsConfig.certificateRegistry.address(currentConfig);
     const useCaseExampleAddress = AztecAddress.fromString(contractAddress);
+
+    const { CertificateRegistryContract } = await import("shared/artifacts/CertificateRegistry");
     const certRegistry = await Contract.at(
       AztecAddress.fromString(certRegistryAddress),
       CertificateRegistryContract.artifact,
@@ -256,6 +260,8 @@ export const ProofsPage = () => {
         sanctionListAddress,
         selectedDisclosureAddress
       );
+
+      const { UseCaseExampleContract } = await import("shared/artifacts/UseCaseExample");
       const result = await writeContract({
         contract: UseCaseExampleContract,
         address: contractAddress,
@@ -301,6 +307,8 @@ export const ProofsPage = () => {
         ageCheckAddress,
         selectedDisclosureAddress
       );
+
+      const { UseCaseExampleContract } = await import("shared/artifacts/UseCaseExample");
       const result = await writeContract({
         contract: UseCaseExampleContract,
         address: contractAddress,

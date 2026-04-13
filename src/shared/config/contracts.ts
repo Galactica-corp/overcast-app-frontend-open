@@ -1,9 +1,3 @@
-import { AgeCheckRequirementContract } from "shared/artifacts/AgeCheckRequirement";
-import { BasicDisclosureContract } from "shared/artifacts/BasicDisclosure";
-import { CertificateRegistryContract } from "shared/artifacts/CertificateRegistry";
-import { SanctionListRequirementContract } from "shared/artifacts/SanctionListRequirement";
-import { UseCaseExampleContract } from "shared/artifacts/UseCaseExample";
-
 import { AztecAddress } from "@aztec/aztec.js/addresses";
 import { Fr } from "@aztec/aztec.js/fields";
 
@@ -26,8 +20,11 @@ export const contractsConfig = createContractConfig({
    * for Dripper/Token which use universal deploy from the demo deploy script).
    */
   certificateRegistry: {
-    artifact: CertificateRegistryContract.artifact,
-    contract: CertificateRegistryContract,
+    artifact: async () => {
+      const { CertificateRegistryContract } = await import("shared/artifacts/CertificateRegistry");
+      return CertificateRegistryContract.artifact;
+    },
+    contract: () => import("shared/artifacts/CertificateRegistry").then(m => m.CertificateRegistryContract),
     address: (config) => config.certificateRegistryContractAddress,
     deployParams: (config) => ({
       salt: Fr.fromString(config.certificateRegistryDeploymentSalt),
@@ -40,8 +37,11 @@ export const contractsConfig = createContractConfig({
   },
 
   basicDisclosure: {
-    artifact: BasicDisclosureContract.artifact,
-    contract: BasicDisclosureContract,
+    artifact: async () => {
+      const { BasicDisclosureContract } = await import("shared/artifacts/BasicDisclosure");
+      return BasicDisclosureContract.artifact;
+    },
+    contract: () => import("shared/artifacts/BasicDisclosure").then(m => m.BasicDisclosureContract),
     address: (config) => config.basicDisclosureContractAddress,
     deployParams: (config) => ({
       salt: Fr.fromString(config.basicDisclosureDeploymentSalt),
@@ -56,8 +56,11 @@ export const contractsConfig = createContractConfig({
   },
 
   ageCheckRequirement: {
-    artifact: AgeCheckRequirementContract.artifact,
-    contract: AgeCheckRequirementContract,
+    artifact: async () => {
+      const { AgeCheckRequirementContract } = await import("shared/artifacts/AgeCheckRequirement");
+      return AgeCheckRequirementContract.artifact;
+    },
+    contract: () => import("shared/artifacts/AgeCheckRequirement").then(m => m.AgeCheckRequirementContract),
     address: (config) => config.ageCheckRequirementContractAddress,
     deployParams: (config) => ({
       salt: Fr.fromString(config.ageCheckRequirementDeploymentSalt),
@@ -71,8 +74,11 @@ export const contractsConfig = createContractConfig({
   },
 
   sanctionListRequirement: {
-    artifact: SanctionListRequirementContract.artifact,
-    contract: SanctionListRequirementContract,
+    artifact: async () => {
+      const { SanctionListRequirementContract } = await import("shared/artifacts/SanctionListRequirement");
+      return SanctionListRequirementContract.artifact;
+    },
+    contract: () => import("shared/artifacts/SanctionListRequirement").then(m => m.SanctionListRequirementContract),
     address: (config) => config.sanctionListRequirementContractAddress,
     deployParams: (config) => ({
       salt: Fr.fromString(config.sanctionListRequirementDeploymentSalt),
@@ -88,8 +94,11 @@ export const contractsConfig = createContractConfig({
   },
 
   useCaseExample: {
-    artifact: UseCaseExampleContract.artifact,
-    contract: UseCaseExampleContract,
+    artifact: async () => {
+      const { UseCaseExampleContract } = await import("shared/artifacts/UseCaseExample");
+      return UseCaseExampleContract.artifact;
+    },
+    contract: () => import("shared/artifacts/UseCaseExample").then(m => m.UseCaseExampleContract),
     address: (config) => config.useCaseExampleContractAddress,
     deployParams: (config) => ({
       salt: Fr.fromString(config.useCaseExampleDeploymentSalt),

@@ -81,12 +81,15 @@ export class ContractRegistry<
   /**
    * Get the contract class for creating callable instances
    */
-  getContractClass(name: ContractNames<T>): ContractClass | null {
+  async getContractClass(name: ContractNames<T>): Promise<ContractClass | null> {
     const contractConfig = this.contracts[name];
     if (!contractConfig) {
       return null;
     }
-    return contractConfig.contract;
+    // Resolve lazy contract class if needed
+    return typeof contractConfig.contract === "function"
+      ? await contractConfig.contract()
+      : contractConfig.contract;
   }
 
   /**
@@ -312,11 +315,17 @@ export class ContractRegistry<
   ): Promise<ContractInstanceWithAddress> {
     const deployParams = contractConfig.deployParams(this.config);
 
+    // Resolve artifact (supports both static and lazy-loaded artifacts)
+    const artifact =
+      typeof contractConfig.artifact === "function"
+        ? await contractConfig.artifact()
+        : contractConfig.artifact;
+
     const { getContractInstanceFromInstantiationParams } =
       await import("@aztec/aztec.js/contracts");
 
     const instance = await getContractInstanceFromInstantiationParams(
-      contractConfig.artifact,
+      artifact,
       {
         salt: deployParams.salt,
         deployer: deployParams.deployer,
@@ -327,7 +336,7 @@ export class ContractRegistry<
 
     await this.pxe.registerContract({
       instance,
-      artifact: contractConfig.artifact,
+      artifact,
     });
 
     return instance;
