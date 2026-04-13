@@ -163,7 +163,7 @@ export async function createEmbeddedAccount(
     // Deploy if needed (don't throw on deployment failure)
     // Use a hard timeout because send() simulation can hang indefinitely
     // and the SDK's wait.timeout only applies after the tx is actually sent.
-    const DEPLOY_HARD_TIMEOUT_MS = 90_000;
+    const DEPLOY_HARD_TIMEOUT_MS = 150_000;
     let deployment: DeployAccountResult;
     try {
       console.log("[embedded-account] Starting account deployment...");

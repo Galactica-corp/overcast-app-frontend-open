@@ -151,7 +151,9 @@ export const executeAppManagedWrite = async (
   } catch (simErr) {
     const simErrorMsg =
       simErr instanceof Error ? simErr.message : 'Simulation failed';
-    throw new Error(`Simulation failed: ${simErrorMsg}`);
+    throw new Error(`Simulation failed: ${simErrorMsg}`, {
+      cause: simErr,
+    });
   }
 
   const result = await tx.send({

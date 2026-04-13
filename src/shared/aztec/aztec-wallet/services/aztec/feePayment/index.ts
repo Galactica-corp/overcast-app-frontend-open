@@ -6,12 +6,6 @@ import type { FeePaymentMethodType } from '../../../config/feePaymentContracts';
 import type { FeePaymentContractsConfig } from '../../../config/networks/types';
 import type { FeePaymentMethod } from '@aztec/aztec.js/fee';
 
-import { AztecAddress } from '@aztec/aztec.js/addresses';
-import {
-  MeteredFeePaymentMethod,
-  MeteredExactFeePaymentMethod,
-} from '@defi-wonderland/aztec-fee-payment/fee-payment-methods';
-
 export interface FeePaymentContext {
   config: FeePaymentContractsConfig;
   getSponsoredFeePaymentMethod: () => Promise<FeePaymentMethod>;
@@ -24,27 +18,27 @@ export async function createFeePaymentMethod(
   type: FeePaymentMethodType,
   context: FeePaymentContext
 ): Promise<FeePaymentMethod> {
-  const { config, getSponsoredFeePaymentMethod } = context;
+  const { getSponsoredFeePaymentMethod } = context;
 
   switch (type) {
     case 'sponsored':
       return getSponsoredFeePaymentMethod();
 
-    case 'metered':
-      if (!config.metered?.address) {
-        throw new Error('Metered FPC not configured for this network');
-      }
-      return new MeteredFeePaymentMethod(
-        AztecAddress.fromString(config.metered.address)
-      );
+    // case 'metered':
+    //   if (!config.metered?.address) {
+    //     throw new Error('Metered FPC not configured for this network');
+    //   }
+    //   return new MeteredFeePaymentMethod(
+    //     AztecAddress.fromString(config.metered.address)
+    //   );
 
-    case 'meteredExact':
-      if (!config.metered?.address) {
-        throw new Error('Metered FPC not configured for this network');
-      }
-      return new MeteredExactFeePaymentMethod(
-        AztecAddress.fromString(config.metered.address)
-      );
+    // case 'meteredExact':
+    //   if (!config.metered?.address) {
+    //     throw new Error('Metered FPC not configured for this network');
+    //   }
+    //   return new MeteredExactFeePaymentMethod(
+    //     AztecAddress.fromString(config.metered.address)
+    //   );
 
     default:
       throw new Error(`Unknown fee payment method type: ${type}`);

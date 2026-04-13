@@ -4,7 +4,6 @@ import type { PXE } from '@aztec/pxe/server';
 import {
   type AccountWithSecretKey,
   type Account,
-  SignerlessAccount,
 } from '@aztec/aztec.js/account';
 import { AztecAddress } from '@aztec/aztec.js/addresses';
 import { BaseWallet } from '@aztec/wallet-sdk/base-wallet';
@@ -33,7 +32,7 @@ export class MinimalWallet extends BaseWallet {
     address: AztecAddress
   ): Promise<Account> {
     if (address.equals(AztecAddress.ZERO)) {
-      return new SignerlessAccount();
+      throw new Error("Can not get account from zero address. Use `NO_FROM` instead.");
     }
 
     const account = this.addressToAccount.get(address.toString());

@@ -13,7 +13,6 @@ import { Fr } from '@aztec/aztec.js/fields';
 import { createLogger } from '@aztec/aztec.js/log';
 import { SPONSORED_FPC_SALT } from '@aztec/constants';
 import { SponsoredFPCContractArtifact } from '@aztec/noir-contracts.js/SponsoredFPC';
-import { MeteredContractArtifact } from '@defi-wonderland/aztec-fee-payment/artifacts';
 
 const logger = createLogger('fee-payment-register');
 
@@ -39,7 +38,7 @@ export class FeePaymentRegister {
 
   async registerAll(
     pxe: PXE,
-    feePaymentConfig?: Record<string, DeployedContractConfig>
+    _feePaymentConfig?: Record<string, DeployedContractConfig>
   ): Promise<RegisteredFPC[]> {
     this.registeredFPCs = [];
 
@@ -51,17 +50,17 @@ export class FeePaymentRegister {
       },
     ];
 
-    if (feePaymentConfig?.metered?.address) {
-      fpcsToRegister.push({
-        name: 'metered',
-        artifact: MeteredContractArtifact,
-        salt: Fr.fromString(feePaymentConfig.metered.salt ?? '1337'),
-        deployer: feePaymentConfig.metered.deployer
-          ? AztecAddress.fromString(feePaymentConfig.metered.deployer)
-          : AztecAddress.ZERO,
-        expectedAddress: feePaymentConfig.metered.address,
-      });
-    }
+    // if (feePaymentConfig?.metered?.address) {
+    //   fpcsToRegister.push({
+    //     name: 'metered',
+    //     artifact: MeteredContractArtifact,
+    //     salt: Fr.fromString(feePaymentConfig.metered.salt ?? '1337'),
+    //     deployer: feePaymentConfig.metered.deployer
+    //       ? AztecAddress.fromString(feePaymentConfig.metered.deployer)
+    //       : AztecAddress.ZERO,
+    //     expectedAddress: feePaymentConfig.metered.address,
+    //   });
+    // }
 
     for (const fpc of fpcsToRegister) {
       await this.registerFPC(pxe, fpc);

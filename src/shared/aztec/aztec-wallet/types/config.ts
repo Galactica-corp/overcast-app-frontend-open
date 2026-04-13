@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 
 import type { AztecNetwork } from "../config/networks/constants";
+import type { ConnectorFactory } from "../connectors/registry";
 import type { IBrowserWalletAdapter } from "./browserWalletAdapter";
 import type { AccountWithSecretKey } from "@aztec/aztec.js/account";
 
@@ -237,5 +238,5 @@ export interface ResolvedAztecWalletConfig extends Omit<
     evmWallets: EVMWalletsGroupConfig | false;
   };
   /** Auto-created connector factories from walletGroups (internal use only) */
-  connectors: import("../connectors/registry").ConnectorFactory[];
+  connectors: ConnectorFactory[];
 }
