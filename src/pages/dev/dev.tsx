@@ -8,7 +8,6 @@ import { Select } from "shared/ui/select";
 import { toast } from "shared/ui/toast";
 
 const NETWORK_OPTIONS = [
-  { value: "devnet", label: "Devnet" },
   { value: "sandbox", label: "Sandbox" },
 ];
 
@@ -42,12 +41,12 @@ export const Dev = () => {
       <div className="flex items-center gap-3">
         <Select
           options={NETWORK_OPTIONS}
-          defaultValue="devnet"
+          defaultValue="sandbox"
           placeholder="Select network"
         />
         <Select
           options={NETWORK_OPTIONS}
-          defaultValue="devnet"
+          defaultValue="sandbox"
           placeholder="Select network"
         />
       </div>

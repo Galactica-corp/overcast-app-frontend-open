@@ -113,54 +113,6 @@ export const DEFAULT_SANDBOX_DEPLOYMENT: DeploymentConfig = {
   deployedAt: "",
 };
 
-/**
- * Default devnet deployment config (placeholder until contracts are deployed)
- */
-export const DEFAULT_DEVNET_DEPLOYMENT: DeploymentConfig = {
-  network: "devnet",
-  nodeUrl: NETWORK_URLS.devnet,
-  certificateRegistryContract: {
-    address: PLACEHOLDER_ADDRESS,
-    salt: PLACEHOLDER_SALT,
-  },
-  ageCheckRequirementContract: {
-    address: PLACEHOLDER_ADDRESS,
-    salt: PLACEHOLDER_SALT,
-  },
-  sanctionListRequirementContract: {
-    address: PLACEHOLDER_ADDRESS,
-    salt: PLACEHOLDER_SALT,
-  },
-  basicDisclosureContract: {
-    address: PLACEHOLDER_ADDRESS,
-    salt: PLACEHOLDER_SALT,
-  },
-  shamirDisclosureContract: {
-    address: PLACEHOLDER_ADDRESS,
-    salt: PLACEHOLDER_SALT,
-  },
-  shamirDisclosureConstructorArgs: {
-    recipientCount: 0,
-    threshold: 0,
-    recipients: [PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS, PLACEHOLDER_ADDRESS],
-    participantAddresses: [
-      PLACEHOLDER_ADDRESS,
-      PLACEHOLDER_ADDRESS,
-      PLACEHOLDER_ADDRESS,
-      PLACEHOLDER_ADDRESS,
-      PLACEHOLDER_ADDRESS,
-    ],
-  },
-  useCaseExampleContract: {
-    address: PLACEHOLDER_ADDRESS,
-    salt: PLACEHOLDER_SALT,
-  },
-  certificateRegistryAdminAddress: PLACEHOLDER_ADDRESS,
-  deployer: PLACEHOLDER_ADDRESS,
-  proverEnabled: true,
-  deployedAt: "",
-};
-
 export const DEFAULT_TESTNET_DEPLOYMENT: DeploymentConfig = {
   network: "testnet",
   nodeUrl: NETWORK_URLS.testnet,

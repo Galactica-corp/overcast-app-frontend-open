@@ -5,7 +5,6 @@ import { create } from "zustand";
 
 import {
   SANDBOX_CONFIG,
-  DEVNET_CONFIG,
   TESTNET_CONFIG,
   MAINNET_CONFIG,
   type NetworkConfig,
@@ -18,7 +17,6 @@ const STORAGE_KEY = "aztec-wallet-network";
 
 const BASE_CONFIGS: Record<AztecNetwork, NetworkConfig> = {
   sandbox: SANDBOX_CONFIG,
-  devnet: DEVNET_CONFIG,
   testnet: TESTNET_CONFIG,
   mainnet: MAINNET_CONFIG,
 };
@@ -40,7 +38,7 @@ type Actions = {
 export type NetworkStore = State & Actions;
 
 const INITIAL_STATE: State = {
-  currentConfig: DEVNET_CONFIG,
+  currentConfig: SANDBOX_CONFIG,
   configuredNetworks: {} as Record<AztecNetwork, NetworkConfig>,
   defaultNetwork: "sandbox",
   isInitialized: false,

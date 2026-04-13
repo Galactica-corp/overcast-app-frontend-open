@@ -7,7 +7,7 @@ import { useAztecWallet } from "shared/aztec/aztec-wallet";
 import { useNetworkOptions } from "shared/aztec/aztec-wallet/store/network";
 import { useTheme } from "shared/providers/theme";
 
-import { BookCheck, CodeXml, FlaskConical, Rocket } from "lucide-react";
+import { BookCheck, FlaskConical, Rocket } from "lucide-react";
 
 const lightScreenshot = "/connect-page-bg-light.png";
 const darkScreenshot = "/connect-page-bg-dark.png";
@@ -56,9 +56,6 @@ export const SelectNetwork = ({ onContinue }: SelectNetworkProps) => {
               {networkOptions.map((option) => {
                 const icon = (
                   <>
-                    {option.value === "devnet" && (
-                      <CodeXml className="size-6" />
-                    )}
                     {option.value === "mainnet" && (
                       <Rocket className="size-6" />
                     )}
