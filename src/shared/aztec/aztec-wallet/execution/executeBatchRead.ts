@@ -4,22 +4,24 @@
  * Pure async functions — no React dependency.
  */
 
-import { AztecAddress } from '@aztec/aztec.js/addresses';
-import type { AztecAddress as AztecAddressType } from '@aztec/aztec.js/addresses';
-import { Contract } from '@aztec/aztec.js/contracts';
-import type { Wallet } from '@aztec/aztec.js/wallet';
-import { getContractMethod } from './utils/getContractMethod';
-import { serializeArgs } from './utils/serializeArgs';
-import type { ReadContractResult } from '../types/execution/contractTypes';
-import type {
-  BatchReadResult,
-  ReadExecutionParams,
-} from '../types/execution/execution';
 import type { SimulateViewsOp } from '../types/browserWallet';
 import type {
   BrowserWalletOperation,
   BrowserWalletOperationResult,
 } from '../types/browserWallet';
+import type { ReadContractResult } from '../types/execution/contractTypes';
+import type {
+  BatchReadResult,
+  ReadExecutionParams,
+} from '../types/execution/execution';
+import type { AztecAddress as AztecAddressType } from '@aztec/aztec.js/addresses';
+import type { Wallet } from '@aztec/aztec.js/wallet';
+
+import { AztecAddress } from '@aztec/aztec.js/addresses';
+import { Contract } from '@aztec/aztec.js/contracts';
+
+import { getContractMethod } from './utils/getContractMethod';
+import { serializeArgs } from './utils/serializeArgs';
 
 /**
  * Parse the raw result from a browser wallet batch simulation.

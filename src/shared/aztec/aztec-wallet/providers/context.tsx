@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react';
+
 import type { ResolvedAztecWalletConfig } from '../types';
 
 export interface AztecWalletContextValue {

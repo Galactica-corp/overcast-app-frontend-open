@@ -6,9 +6,13 @@
  * The user's private key never leaves the wallet.
  */
 
-import { type Hex, keccak256, toBytes } from 'viem';
+import type { EVMWalletService } from '../services/evm/EVMWalletService';
+import type { ExternalSigner, ECDSAPublicKey } from './types';
 import type { AuthWitnessProvider } from '@aztec/aztec.js/account';
 import type { CompleteAddress } from '@aztec/aztec.js/addresses';
+
+import { type Hex, keccak256, toBytes } from 'viem';
+
 import { getEIP6963Service } from '../services/evm/EIP6963Service';
 import { MetaMaskAuthWitnessProvider } from './MetaMaskAuthWitnessProvider';
 import { ExternalSignerType } from './types';
@@ -16,8 +20,6 @@ import {
   recoverPublicKeyFromSignature,
   getPublicKeyRecoveryMessage,
 } from './utils/evmPublicKeyRecovery';
-import type { ExternalSigner, ECDSAPublicKey } from './types';
-import type { EVMWalletService } from '../services/evm/EVMWalletService';
 
 export class EVMSigner implements ExternalSigner {
   readonly type: ExternalSignerType = ExternalSignerType.EVM_WALLET;

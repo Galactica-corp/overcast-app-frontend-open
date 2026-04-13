@@ -1,10 +1,11 @@
+import type { AztecNode } from '@aztec/aztec.js/node';
+import type { PXE } from '@aztec/pxe/server';
+
 import {
   type AccountWithSecretKey,
   type Account,
 } from '@aztec/aztec.js/account';
 import { AztecAddress } from '@aztec/aztec.js/addresses';
-import type { AztecNode } from '@aztec/aztec.js/node';
-import type { PXE } from '@aztec/pxe/server';
 import { BaseWallet } from '@aztec/wallet-sdk/base-wallet';
 
 /**

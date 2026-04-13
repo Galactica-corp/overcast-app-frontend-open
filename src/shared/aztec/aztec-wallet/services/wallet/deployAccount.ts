@@ -1,12 +1,12 @@
 import type { SharedPXEInstance } from "../aztec/pxe";
+import type { AztecAddress } from "@aztec/aztec.js/addresses";
 import type { AccountManager } from "@aztec/aztec.js/wallet";
 
-import { AztecAddress } from "@aztec/aztec.js/addresses";
+import { NO_FROM } from "@aztec/aztec.js/account";
+import { ContractInitializationStatus } from '@aztec/aztec.js/wallet';
 import { TxStatus } from "@aztec/stdlib/tx";
 
 import { AccountDeploymentError } from "./errors";
-import { ContractInitializationStatus } from '@aztec/aztec.js/wallet';
-import { NO_FROM } from "@aztec/aztec.js/account";
 
 export interface DeployAccountOptions {
   /** Timeout in seconds for deployment transaction */

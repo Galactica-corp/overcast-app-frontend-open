@@ -4,9 +4,10 @@
  * Per-network fee payment method storage with localStorage persistence.
  */
 
+import type { FeePaymentMethodType } from '../../config/feePaymentContracts';
+
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { FeePaymentMethodType } from '../../config/feePaymentContracts';
 
 const STORAGE_KEY = 'aztec-fee-payment';
 export const DEFAULT_FEE_PAYMENT_METHOD: FeePaymentMethodType = 'sponsored';

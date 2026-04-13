@@ -1,5 +1,5 @@
-import type { ContractArtifact } from '@aztec/aztec.js/abi';
 import type { WriteContractData, ReadContractResult } from './contractTypes';
+import type { ContractArtifact } from '@aztec/aztec.js/abi';
 
 /** Parameters for a single contract read execution. */
 export interface ReadExecutionParams {

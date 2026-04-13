@@ -1,21 +1,3 @@
-import type { AccountWithSecretKey } from '@aztec/aztec.js/account';
-import {
-  FEE_PAYMENT_METHOD_LABELS,
-  type FeePaymentMethodType,
-} from '../config/feePaymentContracts';
-import { createFeePaymentMethod } from '../services/aztec/feePayment/index';
-import {
-  executeAppManagedBatch,
-  executeAppManagedRead,
-  executeAppManagedWrite,
-  executeBrowserWalletBatch,
-  executeBrowserWalletRead,
-  executeBrowserWalletWrite,
-} from '../execution';
-import {
-  hasAppManagedPXE,
-  isBrowserWalletConnector,
-} from '../types/walletConnector';
 import type { FeePaymentContractsConfig } from '../config/networks/types';
 import type { FeePaymentContext } from '../services/aztec/feePayment/index';
 import type {
@@ -25,6 +7,25 @@ import type {
   WriteExecutionParams,
 } from '../types/execution/execution';
 import type { WalletConnector } from '../types/walletConnector';
+import type { AccountWithSecretKey } from '@aztec/aztec.js/account';
+
+import {
+  FEE_PAYMENT_METHOD_LABELS,
+  type FeePaymentMethodType,
+} from '../config/feePaymentContracts';
+import {
+  executeAppManagedBatch,
+  executeAppManagedRead,
+  executeAppManagedWrite,
+  executeBrowserWalletBatch,
+  executeBrowserWalletRead,
+  executeBrowserWalletWrite,
+} from '../execution';
+import { createFeePaymentMethod } from '../services/aztec/feePayment/index';
+import {
+  hasAppManagedPXE,
+  isBrowserWalletConnector,
+} from '../types/walletConnector';
 
 interface CreateWalletExecutionClientParams {
   connector: WalletConnector | null;

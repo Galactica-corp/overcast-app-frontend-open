@@ -2,14 +2,14 @@
  * Fee Payment Service
  */
 
+import type { FeePaymentMethodType } from '../../../config/feePaymentContracts';
+import type { FeePaymentContractsConfig } from '../../../config/networks/types';
 // import {
 //   MeteredFeePaymentMethod,
 //   MeteredExactFeePaymentMethod,
 // } from '@wonderland/aztec-fee-payment/fee-payment-methods';
 // import { AztecAddress } from '@aztec/aztec.js/addresses';
 import type { FeePaymentMethod } from '@aztec/aztec.js/fee';
-import type { FeePaymentMethodType } from '../../../config/feePaymentContracts';
-import type { FeePaymentContractsConfig } from '../../../config/networks/types';
 
 export interface FeePaymentContext {
   config: FeePaymentContractsConfig;
@@ -23,7 +23,7 @@ export async function createFeePaymentMethod(
   type: FeePaymentMethodType,
   context: FeePaymentContext
 ): Promise<FeePaymentMethod> {
-  const { config, getSponsoredFeePaymentMethod } = context;
+  const { getSponsoredFeePaymentMethod } = context;
 
   switch (type) {
     case 'sponsored':

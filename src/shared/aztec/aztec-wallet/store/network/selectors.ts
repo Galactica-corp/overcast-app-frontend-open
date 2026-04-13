@@ -1,6 +1,8 @@
-import { useShallow } from 'zustand/react/shallow';
-import { useNetworkStore, buildNetworkOptions } from './store';
 import type { StoreNetworkPreset } from '../../types';
+
+import { useShallow } from 'zustand/react/shallow';
+
+import { useNetworkStore, buildNetworkOptions } from './store';
 
 /**
  * Network actions

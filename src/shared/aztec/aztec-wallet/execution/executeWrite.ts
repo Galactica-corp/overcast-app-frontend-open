@@ -4,24 +4,26 @@
  * Pure async functions — no React dependency.
  */
 
-import type { ContractArtifact } from '@aztec/aztec.js/abi';
-import { AztecAddress } from '@aztec/aztec.js/addresses';
-import type { AztecAddress as AztecAddressType } from '@aztec/aztec.js/addresses';
-import { Contract } from '@aztec/aztec.js/contracts';
-import type { FeePaymentMethod } from '@aztec/aztec.js/fee';
-import type { Wallet } from '@aztec/aztec.js/wallet';
-import { TxStatus } from '@aztec/stdlib/tx';
-import { getChainFromCaipAccount } from './utils/caip';
-import { getContractMethod } from './utils/getContractMethod';
-import { serializeArgs } from './utils/serializeArgs';
-import { waitForReceipt } from './utils/txReceipt';
-import type { WriteContractData } from '../types/execution/contractTypes';
 import type {
   BrowserWalletOperation,
   BrowserWalletOperationResult,
   ConnectorTransactionRequest,
   ConnectorTransactionResult,
 } from '../types/browserWallet';
+import type { WriteContractData } from '../types/execution/contractTypes';
+import type { ContractArtifact } from '@aztec/aztec.js/abi';
+import type { AztecAddress as AztecAddressType } from '@aztec/aztec.js/addresses';
+import type { FeePaymentMethod } from '@aztec/aztec.js/fee';
+import type { Wallet } from '@aztec/aztec.js/wallet';
+
+import { AztecAddress } from '@aztec/aztec.js/addresses';
+import { Contract } from '@aztec/aztec.js/contracts';
+import { TxStatus } from '@aztec/stdlib/tx';
+
+import { getChainFromCaipAccount } from './utils/caip';
+import { getContractMethod } from './utils/getContractMethod';
+import { serializeArgs } from './utils/serializeArgs';
+import { waitForReceipt } from './utils/txReceipt';
 
 // =============================================================================
 // Browser Wallet Write
@@ -149,7 +151,9 @@ export const executeAppManagedWrite = async (
   } catch (simErr) {
     const simErrorMsg =
       simErr instanceof Error ? simErr.message : 'Simulation failed';
-    throw new Error(`Simulation failed: ${simErrorMsg}`);
+    throw new Error(`Simulation failed: ${simErrorMsg}`, {
+      cause: simErr,
+    });
   }
 
   const result = await tx.send({

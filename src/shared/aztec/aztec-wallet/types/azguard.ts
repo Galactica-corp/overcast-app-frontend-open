@@ -1,5 +1,5 @@
-import type { ConnectionStatus } from './walletConnector';
 import type { DappMetadata } from '../config/dapp';
+import type { ConnectionStatus } from './walletConnector';
 import type { CaipAccount } from '@azguardwallet/types';
 
 /**
