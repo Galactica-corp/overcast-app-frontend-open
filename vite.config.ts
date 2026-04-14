@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig } from "vite";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 import svgr from "vite-plugin-svgr";
@@ -11,8 +12,43 @@ export default defineConfig({
     react(),
     svgr(),
     nodePolyfills({ include: ["process"] }),
+    visualizer({
+      filename: "dist/stats.html",
+      open: false,
+      gzipSize: true,
+      brotliSize: true,
+    }),
   ],
   resolve: {
     tsconfigPaths: true,
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: (id) => {
+          // Split vendor code into separate chunks
+          if (id.includes("node_modules")) {
+            if (
+              id.includes("react") ||
+              id.includes("react-dom") ||
+              id.includes("react-router")
+            ) {
+              return "react-vendor";
+            }
+            if (
+              id.includes("@aztec/aztec.js") ||
+              id.includes("@aztec/foundation")
+            ) {
+              return "aztec-core";
+            }
+            if (id.includes("@aztec/bb.js") || id.includes("barretenberg")) {
+              return "crypto-vendor";
+            }
+            // Other node_modules go into vendor chunk
+            return "vendor";
+          }
+        },
+      },
+    },
   },
 });
