@@ -38,10 +38,10 @@ export interface ContractConfigDefinition<
   TConfig = NetworkConfig,
   TContract = unknown,
 > {
-  /** The contract artifact containing ABI and bytecode */
-  artifact: ContractArtifact;
-  /** The contract class with static `at` method for creating callable instances */
-  contract: ContractClass<TContract>;
+  /** The contract artifact containing ABI and bytecode, or a lazy loader function */
+  artifact: ContractArtifact | (() => Promise<ContractArtifact>);
+  /** The contract class with static `at` method for creating callable instances, or a lazy loader function */
+  contract: ContractClass<TContract> | (() => Promise<ContractClass<TContract>>);
   /** Function to derive the expected contract address from app config */
   address: (config: TConfig) => string;
   /** Function to derive deployment parameters from app config */
@@ -123,7 +123,7 @@ export interface IContractRegistry<T extends ContractConfigMap> {
   /** Get the status of a contract */
   getStatus(name: ContractNames<T>): ContractStatus;
   /** Get the contract class for creating callable instances */
-  getContractClass(name: ContractNames<T>): ContractClass | null;
+  getContractClass(name: ContractNames<T>): Promise<ContractClass | null>;
   /** Register a single contract (no-op if already registered) */
   register(name: ContractNames<T>): Promise<void>;
   /** Ensure contracts are registered (syncs from storage first, then registers missing) */

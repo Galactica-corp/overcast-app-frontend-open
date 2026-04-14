@@ -1,8 +1,6 @@
 import type { ContractArtifact } from "@aztec/aztec.js/abi";
 import type { CompleteAddress } from "@aztec/aztec.js/addresses";
 
-import { EcdsaKEthSignerAccountContractArtifact } from "shared/artifacts/EcdsaKEthSignerAccount";
-
 import {
   BaseAccount,
   type AccountContract,
@@ -10,8 +8,6 @@ import {
   type AuthWitnessProvider,
 } from "@aztec/aztec.js/account";
 import { DefaultAccountEntrypoint } from "@aztec/entrypoints/account";
-// TODO: temporary
-// import { EcdsaKEthSignerAccountContractArtifact } from '../../artifacts/EcdsaKEthSignerAccount';
 
 /**
  * AccountContract implementation for ECDSA K accounts that use
@@ -54,9 +50,11 @@ export class EcdsaKEthSignerAccountContract implements AccountContract {
 
   /**
    * Returns the contract artifact for deployment.
+   * Uses dynamic import to avoid bundling heavy JSON artifact.
    */
-  getContractArtifact(): Promise<ContractArtifact> {
-    return Promise.resolve(EcdsaKEthSignerAccountContractArtifact);
+  async getContractArtifact(): Promise<ContractArtifact> {
+    const { EcdsaKEthSignerAccountContractArtifact } = await import("shared/artifacts/EcdsaKEthSignerAccount");
+    return EcdsaKEthSignerAccountContractArtifact;
   }
 
   /**
