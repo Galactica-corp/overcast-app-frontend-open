@@ -8,6 +8,7 @@ interface ConnectionCardProps {
   name: string;
   isLoading: boolean;
   description: string;
+  loadingDescription?: string;
   icon: ReactNode;
   onClick?: () => void;
   className?: string;
@@ -16,11 +17,14 @@ interface ConnectionCardProps {
 export const ConnectionCard = ({
   name,
   description,
+  loadingDescription,
   icon,
   onClick,
   className,
   isLoading,
 }: ConnectionCardProps) => {
+  const shownDescription =
+    isLoading && loadingDescription ? loadingDescription : description;
   return (
     <div
       onClick={onClick}
@@ -49,8 +53,15 @@ export const ConnectionCard = ({
         <span className="font-inter text-base-black text-sm font-semibold dark:text-[#e7dfe1]">
           {name}
         </span>
-        <span className="font-inter text-base-black/50 truncate text-xs font-light dark:text-gray-400">
-          {description}
+        <span
+          className={cn(
+            "font-inter truncate text-xs font-light",
+            isLoading && loadingDescription
+              ? "text-brand-orange dark:text-brand-orange"
+              : "text-base-black/50 dark:text-gray-400"
+          )}
+        >
+          {shownDescription}
         </span>
       </div>
 

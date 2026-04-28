@@ -28,14 +28,16 @@ export const createEmbeddedActions = (set: SetState, get: GetState) => ({
 
       const config = getNetworkStore().currentConfig;
 
-      const result = await createEmbeddedAccount(config);
+      const result = await createEmbeddedAccount(config, {
+        onPhaseChange: (phase) => {
+          if (phase === "deploying") {
+            set({ status: "deploying" });
+          }
+        },
+      });
 
       // Save credentials
       saveAccount(result.credentials);
-
-      if (result.deployment.deployed) {
-        set({ status: "deploying" });
-      }
 
       set({
         account: result.account,
@@ -61,7 +63,13 @@ export const createEmbeddedActions = (set: SetState, get: GetState) => ({
       const config = getNetworkStore().currentConfig;
 
       try {
-        const result = await loadExistingEmbeddedAccount(config);
+        const result = await loadExistingEmbeddedAccount(config, {
+          onPhaseChange: (phase) => {
+            if (phase === "deploying") {
+              set({ status: "deploying" });
+            }
+          },
+        });
 
         set({
           account: result.account,

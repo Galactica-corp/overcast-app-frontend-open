@@ -46,6 +46,15 @@ export interface StoredAccountData {
   salt: string;
 }
 
+export type EmbeddedAccountPhase =
+  | "initializing"
+  | "registering"
+  | "deploying";
+
+export interface EmbeddedAccountProgressOptions {
+  onPhaseChange?: (phase: EmbeddedAccountPhase) => void;
+}
+
 // ============================================================================
 // Storage helpers
 // ============================================================================
@@ -98,11 +107,14 @@ export const hasSavedEmbeddedAccount = (): boolean => {
  * @throws AccountCreationError if account creation fails
  */
 export async function createEmbeddedAccount(
-  networkConfig: NetworkConfig
+  networkConfig: NetworkConfig,
+  progress: EmbeddedAccountProgressOptions = {}
 ): Promise<CreateEmbeddedAccountResult> {
   let pxeInstance: SharedPXEInstance;
+  const { onPhaseChange } = progress;
 
   console.log("[embedded-account] Starting account creation...");
+  onPhaseChange?.("initializing");
 
   try {
     console.log("[embedded-account] Initializing PXE...");
@@ -152,6 +164,7 @@ export async function createEmbeddedAccount(
       .getAccountContract()
       .getContractArtifact();
     console.log("[embedded-account] Registering contract with PXE...");
+    onPhaseChange?.("registering");
     await wallet.registerContract(
       instance,
       artifact,
@@ -167,6 +180,7 @@ export async function createEmbeddedAccount(
     let deployment: DeployAccountResult;
     try {
       console.log("[embedded-account] Starting account deployment...");
+      onPhaseChange?.("deploying");
       deployment = await Promise.race([
         deployAccountIfNotExists(accountManager, pxeInstance),
         new Promise<never>((_, reject) =>
@@ -222,9 +236,13 @@ export async function createEmbeddedAccount(
  * @throws AccountLoadError if loading fails
  */
 export async function loadExistingEmbeddedAccount(
-  networkConfig: NetworkConfig
+  networkConfig: NetworkConfig,
+  progress: EmbeddedAccountProgressOptions = {}
 ): Promise<LoadEmbeddedAccountResult> {
   let pxeInstance: SharedPXEInstance;
+  const { onPhaseChange } = progress;
+
+  onPhaseChange?.("initializing");
 
   try {
     pxeInstance = await SharedPXEService.getInstance(
@@ -242,7 +260,11 @@ export async function loadExistingEmbeddedAccount(
   const envCredentials = await getConfiguredAccountCredentials();
   if (envCredentials) {
     try {
-      const account = await connectWithCredentials(envCredentials, pxeInstance);
+      const account = await connectWithCredentials(
+        envCredentials,
+        pxeInstance,
+        onPhaseChange
+      );
       return { account, pxeInstance };
     } catch (cause) {
       throw new AccountLoadError(
@@ -261,7 +283,11 @@ export async function loadExistingEmbeddedAccount(
         signingKey: Buffer.from(saved.signingKey, "hex"),
         salt: Fr.fromString(saved.salt),
       };
-      const account = await connectWithCredentials(credentials, pxeInstance);
+      const account = await connectWithCredentials(
+        credentials,
+        pxeInstance,
+        onPhaseChange
+      );
       return { account, pxeInstance };
     } catch (cause) {
       throw new AccountLoadError(
@@ -280,7 +306,8 @@ export async function loadExistingEmbeddedAccount(
 
 async function connectWithCredentials(
   credentials: AccountCredentials,
-  pxeInstance: SharedPXEInstance
+  pxeInstance: SharedPXEInstance,
+  onPhaseChange?: (phase: EmbeddedAccountPhase) => void
 ): Promise<AccountWithSecretKey> {
   const wallet = pxeInstance.wallet;
   const accountContract = new EcdsaRAccountContract(credentials.signingKey);
@@ -296,6 +323,7 @@ async function connectWithCredentials(
   const artifact = await accountManager
     .getAccountContract()
     .getContractArtifact();
+  onPhaseChange?.("registering");
   await wallet.registerContract(
     instance,
     artifact,
@@ -307,6 +335,7 @@ async function connectWithCredentials(
   // Hard timeout to prevent simulation from hanging indefinitely
   const DEPLOY_HARD_TIMEOUT_MS = 90_000;
   try {
+    onPhaseChange?.("deploying");
     await Promise.race([
       deployAccountIfNotExists(accountManager, pxeInstance),
       new Promise<never>((_, reject) =>

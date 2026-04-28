@@ -4,17 +4,27 @@ import { CertificateCard } from "entities/certificate";
 import { Layout } from "pages/ui/layout";
 import { Page } from "pages/ui/page";
 import { useCertificates } from "shared/queries/use-certificates/use-certificates";
+import { Spinner } from "shared/ui/spinner";
 import { cn } from "shared/utils/cn";
 
 import { ShieldCheck } from "lucide-react";
 
 type Tab = "active" | "expired";
 
+const PHASE_LABEL: Record<NonNullable<ReturnType<typeof useCertificates>["phase"]>, string> = {
+  "registering-contract": "Connecting to registry…",
+  "syncing-guardians": "Syncing guardians…",
+  fetching: "Loading certificates — up to a minute",
+};
+
 export const CertificatesPage = () => {
   const [tab, setTab] = useState<Tab>("active");
-  const { certificates } = useCertificates();
+  const { certificates, isLoading, isFetching, phase } = useCertificates();
 
   console.log(certificates);
+
+  const showLoading = (isLoading || isFetching) && certificates.length === 0;
+  const phaseLabel = phase ? PHASE_LABEL[phase] : "Loading certificates…";
 
   return (
     <Layout>
@@ -58,7 +68,16 @@ export const CertificatesPage = () => {
             />
           ))}
 
-          {!certificates.length && (
+          {showLoading && (
+            <div className="flex w-full flex-col items-center justify-center gap-3 py-8 text-center">
+              <Spinner />
+              <span className="font-inter text-brand-orange text-sm font-medium">
+                {phaseLabel}
+              </span>
+            </div>
+          )}
+
+          {!showLoading && !certificates.length && (
             <div className="text-base-white/30 flex w-full items-center justify-center py-8 text-center">
               You have no certificates
             </div>

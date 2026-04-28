@@ -64,6 +64,13 @@ const ConnectWalletStep = () => {
     await connect("metamask");
   };
 
+  const loadingDescription =
+    status === "deploying"
+      ? "Deploying account — up to a minute"
+      : status === "connecting"
+        ? "Connecting…"
+        : undefined;
+
   return (
     <div className="flex min-h-dvh">
       {/* Left panel */}
@@ -94,6 +101,7 @@ const ConnectWalletStep = () => {
                   key={id}
                   name={name}
                   description={description}
+                  loadingDescription={loadingDescription}
                   isLoading={connectingConnectorId === id}
                   icon={<WalletIcon />}
                   onClick={() => {
