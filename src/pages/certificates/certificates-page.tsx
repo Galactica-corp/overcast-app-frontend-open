@@ -11,7 +11,10 @@ import { ShieldCheck } from "lucide-react";
 
 type Tab = "active" | "expired";
 
-const PHASE_LABEL: Record<NonNullable<ReturnType<typeof useCertificates>["phase"]>, string> = {
+const PHASE_LABEL: Record<
+  NonNullable<ReturnType<typeof useCertificates>["phase"]>,
+  string
+> = {
   "registering-contract": "Connecting to registry…",
   "syncing-guardians": "Syncing guardians…",
   fetching: "Loading certificates — up to a minute",
@@ -57,7 +60,7 @@ export const CertificatesPage = () => {
         </div>
 
         {/* Cards */}
-        <div className="flex flex-wrap gap-4.5">
+        <div className="grid grid-cols-3 gap-4.5">
           {certificates.map((cert) => (
             <CertificateCard
               key={cert.uniqueId}

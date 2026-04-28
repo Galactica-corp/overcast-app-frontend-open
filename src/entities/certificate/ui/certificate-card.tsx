@@ -13,6 +13,11 @@ interface CertificateCardProps {
   className?: string;
 }
 
+const contentTypeToDisplayName = (contentType: string) => {
+  if (contentType === "1") return "zkKYC Certificate";
+  return "";
+};
+
 export const CertificateCard = ({
   type,
   logo,
@@ -48,9 +53,9 @@ export const CertificateCard = ({
       {/* Certificate info */}
       <div className="flex flex-col items-end">
         <span className="font-inter text-base-black/50 text-xs font-medium dark:text-gray-400">
-          {type}
+          {contentTypeToDisplayName(type)}
         </span>
-        <span className="font-red-hat-display text-base-black dark:text-base-white text-[36px] leading-11.25 font-semibold tracking-[-0.72px]">
+        <span className="font-red-hat-display text-base-black dark:text-base-white w-60 truncate text-[36px] leading-11.25 font-semibold tracking-[-0.72px]">
           {name}
         </span>
       </div>
