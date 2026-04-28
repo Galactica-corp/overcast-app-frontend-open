@@ -1,0 +1,1 @@
+export { ContractRegistryInitializer } from "./ContractRegistryInitializer";

@@ -59,6 +59,15 @@ export const CertificatesPage = () => {
           </div>
         </div>
 
+        {showLoading && (
+          <div className="flex w-full flex-col items-center justify-center gap-3 py-8 text-center">
+            <Spinner />
+            <span className="font-inter text-brand-orange text-sm font-medium">
+              {phaseLabel}
+            </span>
+          </div>
+        )}
+
         {/* Cards */}
         <div className="grid grid-cols-3 gap-4.5">
           {certificates.map((cert) => (
@@ -70,15 +79,6 @@ export const CertificatesPage = () => {
               logo={<ShieldCheck />}
             />
           ))}
-
-          {showLoading && (
-            <div className="flex w-full flex-col items-center justify-center gap-3 py-8 text-center">
-              <Spinner />
-              <span className="font-inter text-brand-orange text-sm font-medium">
-                {phaseLabel}
-              </span>
-            </div>
-          )}
 
           {!showLoading && !certificates.length && (
             <div className="text-base-white/30 flex w-full items-center justify-center py-8 text-center">

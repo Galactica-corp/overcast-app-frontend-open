@@ -6,7 +6,7 @@ import { Page } from "pages/ui/page";
 import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
 import { contractsConfig } from "shared/config/contracts";
 import { useContractRegistry } from "shared/context";
-import { useWriteContract } from "shared/contracts";
+import { useRequiredContracts, useWriteContract } from "shared/contracts";
 import { useFeePayment } from "shared/store/feePayment";
 import { toast } from "shared/ui/toast";
 
@@ -57,10 +57,22 @@ const ZERO_ADDRESS =
 const isAddressMissing = (address?: string) =>
   !address || address === ZERO_ADDRESS;
 
+const AGE_CHECK_REQUIRED_CONTRACTS = [
+  "useCaseExample",
+  "ageCheckRequirement",
+] as const;
+
 export const ProofsPage = () => {
-  const { currentConfig, connector, account } = useAztecWallet();
+  const { currentConfig, connector, account, isConnected, isPXEInitialized } =
+    useAztecWallet();
   const { method: feePaymentMethod } = useFeePayment();
   const { register } = useContractRegistry();
+
+  const { isReady: ageCheckContractsReady, statuses } = useRequiredContracts(
+    AGE_CHECK_REQUIRED_CONTRACTS
+  );
+
+  console.log(statuses);
 
   const contractAddress = contractsConfig.useCaseExample.address(currentConfig);
 
@@ -90,10 +102,10 @@ export const ProofsPage = () => {
 
     const [
       { getContractInstanceFromInstantiationParams },
-      { ShamirDisclosureContract }
+      { ShamirDisclosureContract },
     ] = await Promise.all([
       import("@aztec/aztec.js/contracts"),
-      import("shared/artifacts/ShamirDisclosure")
+      import("shared/artifacts/ShamirDisclosure"),
     ]);
 
     const constructorArgs = currentConfig.shamirDisclosureConstructorArgs;
@@ -166,7 +178,8 @@ export const ProofsPage = () => {
       contractsConfig.certificateRegistry.address(currentConfig);
     const useCaseExampleAddress = AztecAddress.fromString(contractAddress);
 
-    const { CertificateRegistryContract } = await import("shared/artifacts/CertificateRegistry");
+    const { CertificateRegistryContract } =
+      await import("shared/artifacts/CertificateRegistry");
     const certRegistry = await Contract.at(
       AztecAddress.fromString(certRegistryAddress),
       CertificateRegistryContract.artifact,
@@ -199,42 +212,6 @@ export const ProofsPage = () => {
     return [witness];
   };
 
-  // const handleUsePrivately = async () => {
-  //   if (!contractAddress || !account || !currentConfig) return;
-  //   // setUsePrivatelyStatus("pending");
-  //   const nonce = Fr.random();
-  //   try {
-  //     const authWitnesses = await createCertificateCheckAuthWitness(
-  //       nonce,
-  //       currentConfig.ageCheckRequirementContractAddress,
-  //       currentConfig.basicDisclosureContractAddress
-  //     );
-  //     const result = await writeContract({
-  //       contract: UseCaseExampleContract,
-  //       address: contractAddress,
-  //       functionName: "use_privately",
-  //       args: [nonce],
-  //       feePaymentMethod,
-  //       authWitnesses,
-  //     });
-  //     if (result.success) {
-  //       console.log("sucess", result);
-  //       // setUsePrivatelyStatus("success");
-  //       // success("Use case executed", "use_privately completed successfully");
-  //     } else {
-  //       // setUsePrivatelyStatus("idle");
-  //       // toastError("Failed", result.error ?? "Unknown error");
-  //     }
-  //   } catch (err) {
-  //     console.error(err);
-  //     // setUsePrivatelyStatus("idle");
-  //     // toastError(
-  //     //   "Failed",
-  //     //   err instanceof Error ? err.message : "Unknown error"
-  //     // );
-  //   }
-  // };
-
   const handleSanctionLists = async () => {
     const sanctionListAddress =
       currentConfig.sanctionListRequirementContractAddress;
@@ -261,7 +238,8 @@ export const ProofsPage = () => {
         selectedDisclosureAddress
       );
 
-      const { UseCaseExampleContract } = await import("shared/artifacts/UseCaseExample");
+      const { UseCaseExampleContract } =
+        await import("shared/artifacts/UseCaseExample");
       const result = await writeContract({
         contract: UseCaseExampleContract,
         address: contractAddress,
@@ -285,11 +263,26 @@ export const ProofsPage = () => {
   };
 
   const handleAgeCheck = async () => {
+    if (!isConnected || !isPXEInitialized) {
+      toast.show({ title: "Wallet not ready" });
+      return;
+    }
+
+    if (!ageCheckContractsReady) {
+      toast.show({ title: "Contracts not registered yet" });
+      return;
+    }
+
     const ageCheckAddress = currentConfig.ageCheckRequirementContractAddress;
     const basicDisclosureAddress = currentConfig.basicDisclosureContractAddress;
     const shamirDisclosureAddress =
       currentConfig.shamirDisclosureContractAddress;
     const selectedDisclosure: string = DISCLOSURE;
+
+    if (isAddressMissing(ageCheckAddress)) {
+      toast.show({ title: "Age check requirement address missing" });
+      return;
+    }
 
     const selectedDisclosureAddress =
       selectedDisclosure === "basic"
@@ -308,25 +301,28 @@ export const ProofsPage = () => {
         selectedDisclosureAddress
       );
 
-      const { UseCaseExampleContract } = await import("shared/artifacts/UseCaseExample");
+      const { UseCaseExampleContract } =
+        await import("shared/artifacts/UseCaseExample");
       const result = await writeContract({
         contract: UseCaseExampleContract,
         address: contractAddress,
-        functionName: "demo_custom_contracts" as never,
-        args: [nonce, ageCheckAddress, selectedDisclosureAddress] as never,
+        functionName: "use_privately",
+        args: [nonce],
         feePaymentMethod,
         authWitnesses,
       });
       if (result.success) {
         console.log("age check success");
-        toast.show({ title: "Use case executed" });
+        toast.show({ title: "Age proof generated" });
       } else {
         console.log(result.error);
-        // setUsePrivatelyStatus("idle");
-        // toastError("Failed", result.error ?? "Unknown error");
+        toast.show({ title: result.error ?? "Failed to generate age proof" });
       }
     } catch (error) {
       console.error(error);
+      toast.show({
+        title: error instanceof Error ? error.message : "Unknown error",
+      });
     }
   };
 

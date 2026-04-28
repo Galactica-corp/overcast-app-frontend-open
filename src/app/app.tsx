@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router";
 
 import { AztecWalletProvider } from "shared/providers/aztec-wallet";
+import { ContractRegistryInitializer } from "shared/providers/contract-registry";
 import { RqProvider } from "shared/providers/rq";
 import { ThemeProvider } from "shared/providers/theme";
 
@@ -34,23 +35,25 @@ const PageLoader = () => (
 export const App = () => {
   return (
     <AztecWalletProvider>
-      <RqProvider>
-        <ThemeProvider>
-          <Toaster position="bottom-right" />
-          <BrowserRouter>
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route element={<WalletGuard />}>
-                  <Route path="/dev" element={<Dev />} />
-                  <Route path="/" element={<GuardiansPage />} />
-                  <Route path="/certificates" element={<CertificatesPage />} />
-                  <Route path="/proofs" element={<ProofsPage />} />
-                </Route>
-              </Routes>
-            </Suspense>
-          </BrowserRouter>
-        </ThemeProvider>
-      </RqProvider>
+      <ContractRegistryInitializer>
+        <RqProvider>
+          <ThemeProvider>
+            <Toaster position="bottom-right" />
+            <BrowserRouter>
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
+                  <Route element={<WalletGuard />}>
+                    <Route path="/dev" element={<Dev />} />
+                    <Route path="/" element={<GuardiansPage />} />
+                    <Route path="/certificates" element={<CertificatesPage />} />
+                    <Route path="/proofs" element={<ProofsPage />} />
+                  </Route>
+                </Routes>
+              </Suspense>
+            </BrowserRouter>
+          </ThemeProvider>
+        </RqProvider>
+      </ContractRegistryInitializer>
     </AztecWalletProvider>
   );
 };
