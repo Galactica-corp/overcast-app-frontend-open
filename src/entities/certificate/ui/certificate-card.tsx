@@ -27,6 +27,7 @@ export const CertificateCard = ({
       }}
       className={cn(
         "bg-cover bg-no-repeat",
+        "overflow-hidden",
         "relative flex h-42.5 w-97.5 flex-col justify-between overflow-hidden rounded-xl p-4",
         "bg-[#e7dfe1] shadow-[0px_20px_24px_-4px_rgba(16,24,40,0.08),0px_8px_8px_-4px_rgba(16,24,40,0.03)]",
         "dark:bg-base-black dark:border dark:border-gray-600/30 dark:shadow-none",

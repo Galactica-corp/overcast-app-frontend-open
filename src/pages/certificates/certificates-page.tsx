@@ -55,7 +55,6 @@ export const CertificatesPage = () => {
               name={cert.guardian}
               className="flex-1"
               logo={<ShieldCheck />}
-              // logo={<MediumLogo />}
             />
           ))}
 
