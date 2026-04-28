@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type {
   CertificateData,
   ContentNoteData,
@@ -15,6 +17,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { queryKeys } from "../queryKeys";
 import { registerGuardianWhitelistAsSenders } from "./register-guardian-whitelist-as-senders";
+
+export type CertificatesFetchPhase =
+  | "registering-contract"
+  | "syncing-guardians"
+  | "fetching";
 
 /** Simulated return type of get_user_certificates_and_content (UserCertificatesPage). */
 interface UserCertificatesPageResult {
@@ -82,6 +89,7 @@ interface UseCertificatesReturn {
   isFetching: boolean;
   isError: boolean;
   error: Error | null;
+  phase: CertificatesFetchPhase | null;
   refetch: () => Promise<void>;
 }
 
@@ -102,6 +110,7 @@ export const useCertificates = (
     isPXEInitialized,
   } = useAztecWallet();
   const queryClient = useQueryClient();
+  const [phase, setPhase] = useState<CertificatesFetchPhase | null>(null);
 
   const registryAddress = currentConfig
     ? contractsConfig.certificateRegistry.address(currentConfig)
@@ -133,6 +142,7 @@ export const useCertificates = (
       const owner = account.getAddress();
 
       try {
+        setPhase("registering-contract");
         // Ensure contract is known to PXE before any read simulation.
         let registeredInstance;
         try {
@@ -187,6 +197,7 @@ export const useCertificates = (
 
         console.log("contract", contract);
 
+        setPhase("syncing-guardians");
         // Keep PXE sender sync in step with the on-chain guardian whitelist so
         // incoming guardian-emitted notes can be discovered by this wallet.
         try {
@@ -217,6 +228,7 @@ export const useCertificates = (
           );
         }
 
+        setPhase("fetching");
         const certificates: CertificateData[] = [];
         let pageIndex = 0;
 
@@ -244,6 +256,8 @@ export const useCertificates = (
         throw new Error(`Failed to load certificates: ${message}`, {
           cause: err,
         });
+      } finally {
+        setPhase(null);
       }
     },
     enabled: canFetch,
@@ -269,6 +283,7 @@ export const useCertificates = (
     isFetching: query.isFetching,
     isError: query.isError,
     error: query.error as Error | null,
+    phase: query.isFetching ? phase : null,
     refetch,
   };
 };
