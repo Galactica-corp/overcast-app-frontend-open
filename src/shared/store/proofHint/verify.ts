@@ -1,8 +1,7 @@
+import type { StoredProofHint } from "./storage";
 import type { PXE } from "@aztec/pxe/server";
 
 import { TxHash } from "@aztec/stdlib/tx/tx-hash";
-
-import type { StoredProofHint } from "./storage";
 
 export type ProofHintStatus = "verified" | "pending" | "missing" | "failed";
 

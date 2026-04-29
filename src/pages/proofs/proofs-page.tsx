@@ -12,12 +12,12 @@ import { useFeePayment } from "shared/store/feePayment";
 import { useStoredProofHint } from "shared/store/proofHint";
 import { toast } from "shared/ui/toast";
 
-import { cardStatusFor, extractTxHash } from "./utils";
-
 import { Contract } from "@aztec/aztec.js/contracts";
 import { Fr } from "@aztec/aztec.js/fields";
 import { AztecAddress } from "@aztec/stdlib/aztec-address";
 import { CalendarSearch, FileSearchCorner } from "lucide-react";
+
+import { cardStatusFor, extractTxHash } from "./utils";
 
 const PROOFS = [
   // {
