@@ -5,7 +5,6 @@ import { Layout } from "pages/ui/layout";
 import { Page } from "pages/ui/page";
 import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
 import { contractsConfig } from "shared/config/contracts";
-import { useContractRegistry } from "shared/context";
 import { useRequiredContracts, useWriteContract } from "shared/contracts";
 import { useFeePayment } from "shared/store/feePayment";
 import { toast } from "shared/ui/toast";
@@ -13,21 +12,17 @@ import { toast } from "shared/ui/toast";
 import { Contract } from "@aztec/aztec.js/contracts";
 import { Fr } from "@aztec/aztec.js/fields";
 import { AztecAddress } from "@aztec/stdlib/aztec-address";
-import {
-  CalendarSearch,
-  FileSearchCorner,
-  UserRoundSearch,
-} from "lucide-react";
+import { CalendarSearch, FileSearchCorner } from "lucide-react";
 
 const PROOFS = [
-  {
-    id: "1",
-    title: "KYC Proof",
-    subtitle: "ZK Certificate proof",
-    avatar: (
-      <UserRoundSearch className="text-base-black dark:text-base-white size-7" />
-    ),
-  },
+  // {
+  //   id: "1",
+  //   title: "KYC Proof",
+  //   subtitle: "ZK Certificate proof",
+  //   avatar: (
+  //     <UserRoundSearch className="text-base-black dark:text-base-white size-7" />
+  //   ),
+  // },
   {
     id: "2",
     title: "Adult Proof",
@@ -62,17 +57,23 @@ const AGE_CHECK_REQUIRED_CONTRACTS = [
   "ageCheckRequirement",
 ] as const;
 
+const SANCTION_LIST_REQUIRED_CONTRACTS = [
+  "useCaseExample",
+  "sanctionListRequirement",
+  "basicDisclosure",
+] as const;
+
 export const ProofsPage = () => {
   const { currentConfig, connector, account, isConnected, isPXEInitialized } =
     useAztecWallet();
   const { method: feePaymentMethod } = useFeePayment();
-  const { register } = useContractRegistry();
 
-  const { isReady: ageCheckContractsReady, statuses } = useRequiredContracts(
+  const { isReady: ageCheckContractsReady } = useRequiredContracts(
     AGE_CHECK_REQUIRED_CONTRACTS
   );
-
-  console.log(statuses);
+  const { isReady: sanctionListContractsReady } = useRequiredContracts(
+    SANCTION_LIST_REQUIRED_CONTRACTS
+  );
 
   const contractAddress = contractsConfig.useCaseExample.address(currentConfig);
 
@@ -213,12 +214,27 @@ export const ProofsPage = () => {
   };
 
   const handleSanctionLists = async () => {
+    if (!isConnected || !isPXEInitialized) {
+      toast.show({ title: "Wallet not ready" });
+      return;
+    }
+
+    if (!sanctionListContractsReady) {
+      toast.show({ title: "Contracts not registered yet" });
+      return;
+    }
+
     const sanctionListAddress =
       currentConfig.sanctionListRequirementContractAddress;
     const basicDisclosureAddress = currentConfig.basicDisclosureContractAddress;
     const shamirDisclosureAddress =
       currentConfig.shamirDisclosureContractAddress;
     const selectedDisclosure: string = DISCLOSURE;
+
+    if (isAddressMissing(sanctionListAddress)) {
+      toast.show({ title: "Sanction list requirement address missing" });
+      return;
+    }
 
     const selectedDisclosureAddress =
       selectedDisclosure === "basic"
@@ -227,7 +243,6 @@ export const ProofsPage = () => {
     const nonce = Fr.random();
 
     try {
-      await register("sanctionListRequirement");
       if (selectedDisclosure === "shamir") {
         await ensureShamirDisclosureRegistered(selectedDisclosureAddress);
       }
@@ -243,7 +258,7 @@ export const ProofsPage = () => {
       const result = await writeContract({
         contract: UseCaseExampleContract,
         address: contractAddress,
-        functionName: "demo_custom_contracts" as never,
+        functionName: "demo_custom_contracts",
         args: [nonce, sanctionListAddress, selectedDisclosureAddress] as never,
         feePaymentMethod,
         authWitnesses,
@@ -251,14 +266,18 @@ export const ProofsPage = () => {
 
       if (result.success) {
         console.log("sanction list proof generation success");
-        toast.show({ title: "Use case executed" });
+        toast.show({ title: "Sanction list proof generated" });
       } else {
         console.log(result.error);
-        // setUsePrivatelyStatus("idle");
-        // toastError("Failed", result.error ?? "Unknown error");
+        toast.show({
+          title: result.error ?? "Failed to generate sanction list proof",
+        });
       }
     } catch (error) {
       console.error(error);
+      toast.show({
+        title: error instanceof Error ? error.message : "Unknown error",
+      });
     }
   };
 
@@ -333,7 +352,7 @@ export const ProofsPage = () => {
           Demo Proofs
         </Page.Title>
 
-        <div className="flex flex-wrap gap-4.5">
+        <div className="grid grid-cols-3 gap-4.5">
           {PROOFS.map((proof) => (
             <ProofCard
               key={proof.id}
