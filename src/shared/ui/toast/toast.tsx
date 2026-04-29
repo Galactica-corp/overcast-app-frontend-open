@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle } from "lucide-react";
+import { AlertCircle, Check } from "lucide-react";
 import { toast as sonnerToast } from "sonner";
 
 import { Spinner } from "../spinner";
@@ -26,10 +26,8 @@ const ToastContent = ({
   <div className="bg-base-white w-89 overflow-hidden rounded-tl-2xl shadow-lg dark:bg-[#1c1b1b]">
     <div className="flex items-start gap-3 px-5 py-4">
       {type === "pending" && <Spinner />}
-      {type === "success" && (
-        <CheckCircle className="text-brand-orange size-5" />
-      )}
-      {type === "error" && <AlertCircle className="text-brand-orange size-5" />}
+      {type === "success" && <Check className="text-brand-orange size-7" />}
+      {type === "error" && <AlertCircle className="text-brand-orange size-7" />}
 
       <div className="min-w-0">
         <p className="font-red-hat-display text-base-black text-sm font-semibold dark:text-[#e7dfe1]">

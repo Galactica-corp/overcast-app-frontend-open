@@ -30,7 +30,6 @@ export const Controls = (props: Props) => {
     switchNetwork,
   } = useAztecWallet();
 
-  console.log("NETWORK: ", networkName);
   const networkOptions = config.networks.map((network) => {
     const option: SelectOption = {
       label: network.displayName ?? network.name,

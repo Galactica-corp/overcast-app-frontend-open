@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import type { AuthWitness } from "@aztec/stdlib/auth-witness";
 
 import { ProofCard } from "entities/proof";
@@ -7,7 +9,10 @@ import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
 import { contractsConfig } from "shared/config/contracts";
 import { useRequiredContracts, useWriteContract } from "shared/contracts";
 import { useFeePayment } from "shared/store/feePayment";
+import { useStoredProofHint } from "shared/store/proofHint";
 import { toast } from "shared/ui/toast";
+
+import { cardStatusFor, extractTxHash } from "./utils";
 
 import { Contract } from "@aztec/aztec.js/contracts";
 import { Fr } from "@aztec/aztec.js/fields";
@@ -63,6 +68,9 @@ const SANCTION_LIST_REQUIRED_CONTRACTS = [
   "basicDisclosure",
 ] as const;
 
+const AGE_CHECK_PROOF_NAME = "ageCheck";
+const SANCTION_LIST_PROOF_NAME = "sanctionList";
+
 export const ProofsPage = () => {
   const { currentConfig, connector, account, isConnected, isPXEInitialized } =
     useAztecWallet();
@@ -78,6 +86,19 @@ export const ProofsPage = () => {
   const contractAddress = contractsConfig.useCaseExample.address(currentConfig);
 
   const { writeContract, isPending: writePending } = useWriteContract();
+
+  const ageCheckHint = useStoredProofHint(AGE_CHECK_PROOF_NAME);
+  const sanctionListHint = useStoredProofHint(SANCTION_LIST_PROOF_NAME);
+
+  const [phases, setPhases] = useState<{
+    ageCheck: string | null;
+    sanctionList: string | null;
+  }>({ ageCheck: null, sanctionList: null });
+
+  const setAgeCheckPhase = (phase: string | null) =>
+    setPhases((prev) => ({ ...prev, ageCheck: phase }));
+  const setSanctionListPhase = (phase: string | null) =>
+    setPhases((prev) => ({ ...prev, sanctionList: phase }));
 
   const ensureShamirDisclosureRegistered = async (address: string) => {
     if (
@@ -244,17 +265,22 @@ export const ProofsPage = () => {
 
     try {
       if (selectedDisclosure === "shamir") {
+        setSanctionListPhase("Registering Shamir disclosure");
         await ensureShamirDisclosureRegistered(selectedDisclosureAddress);
       }
 
+      setSanctionListPhase("Building auth witness");
       const authWitnesses = await createCertificateCheckAuthWitness(
         nonce,
         sanctionListAddress,
         selectedDisclosureAddress
       );
 
+      setSanctionListPhase("Loading contract artifact");
       const { UseCaseExampleContract } =
         await import("shared/artifacts/UseCaseExample");
+
+      setSanctionListPhase("Generating proof");
       const result = await writeContract({
         contract: UseCaseExampleContract,
         address: contractAddress,
@@ -265,10 +291,21 @@ export const ProofsPage = () => {
       });
 
       if (result.success) {
-        console.log("sanction list proof generation success");
         toast.show({ title: "Sanction list proof generated" });
+
+        setSanctionListPhase("Reading tx hash");
+        const txHash = result.txHash ?? (await extractTxHash(result.data));
+
+        if (txHash) {
+          sanctionListHint.save({
+            txHash,
+            timestamp: Date.now(),
+            requirementChecker: sanctionListAddress,
+            disclosureContract: selectedDisclosureAddress,
+            disclosureContext: DISCLOSURE_CONTEXT.toString(),
+          });
+        }
       } else {
-        console.log(result.error);
         toast.show({
           title: result.error ?? "Failed to generate sanction list proof",
         });
@@ -278,6 +315,8 @@ export const ProofsPage = () => {
       toast.show({
         title: error instanceof Error ? error.message : "Unknown error",
       });
+    } finally {
+      setSanctionListPhase(null);
     }
   };
 
@@ -311,17 +350,22 @@ export const ProofsPage = () => {
 
     try {
       if (selectedDisclosure === "shamir") {
+        setAgeCheckPhase("Registering Shamir disclosure");
         await ensureShamirDisclosureRegistered(selectedDisclosureAddress);
       }
 
+      setAgeCheckPhase("Building auth witness");
       const authWitnesses = await createCertificateCheckAuthWitness(
         nonce,
         ageCheckAddress,
         selectedDisclosureAddress
       );
 
+      setAgeCheckPhase("Loading contract artifact");
       const { UseCaseExampleContract } =
         await import("shared/artifacts/UseCaseExample");
+
+      setAgeCheckPhase("Generating proof");
       const result = await writeContract({
         contract: UseCaseExampleContract,
         address: contractAddress,
@@ -330,11 +374,23 @@ export const ProofsPage = () => {
         feePaymentMethod,
         authWitnesses,
       });
+
       if (result.success) {
-        console.log("age check success");
         toast.show({ title: "Age proof generated" });
+
+        setAgeCheckPhase("Reading tx hash");
+        const txHash = result.txHash ?? (await extractTxHash(result.data));
+
+        if (txHash) {
+          ageCheckHint.save({
+            txHash,
+            timestamp: Date.now(),
+            requirementChecker: ageCheckAddress,
+            disclosureContract: selectedDisclosureAddress,
+            disclosureContext: DISCLOSURE_CONTEXT.toString(),
+          });
+        }
       } else {
-        console.log(result.error);
         toast.show({ title: result.error ?? "Failed to generate age proof" });
       }
     } catch (error) {
@@ -342,6 +398,8 @@ export const ProofsPage = () => {
       toast.show({
         title: error instanceof Error ? error.message : "Unknown error",
       });
+    } finally {
+      setAgeCheckPhase(null);
     }
   };
 
@@ -353,20 +411,42 @@ export const ProofsPage = () => {
         </Page.Title>
 
         <div className="grid grid-cols-3 gap-4.5">
-          {PROOFS.map((proof) => (
-            <ProofCard
-              key={proof.id}
-              title={proof.title}
-              subtitle={proof.subtitle}
-              avatar={proof.avatar}
-              className="flex-1"
-              isLoading={writePending}
-              onGenerate={() => {
-                proof.id === "2" && handleAgeCheck();
-                proof.id === "3" && handleSanctionLists();
-              }}
-            />
-          ))}
+          {PROOFS.map((proof) => {
+            const hint =
+              proof.id === "2"
+                ? ageCheckHint
+                : proof.id === "3"
+                  ? sanctionListHint
+                  : null;
+            const phase =
+              proof.id === "2"
+                ? phases.ageCheck
+                : proof.id === "3"
+                  ? phases.sanctionList
+                  : null;
+            const cardLoading = phase !== null;
+            return (
+              <ProofCard
+                key={proof.id}
+                title={proof.title}
+                subtitle={proof.subtitle}
+                avatar={proof.avatar}
+                className="flex-1"
+                isLoading={cardLoading || (writePending && phase !== null)}
+                loadingLabel={phase ?? undefined}
+                status={
+                  hint
+                    ? cardStatusFor(hint.status, Boolean(hint.proof))
+                    : undefined
+                }
+                txHash={hint?.proof?.txHash}
+                onGenerate={() => {
+                  proof.id === "2" && handleAgeCheck();
+                  proof.id === "3" && handleSanctionLists();
+                }}
+              />
+            );
+          })}
         </div>
       </Page>
     </Layout>

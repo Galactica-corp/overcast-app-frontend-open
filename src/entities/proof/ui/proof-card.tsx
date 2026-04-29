@@ -4,6 +4,8 @@ import { Button } from "shared/ui/button";
 import { Spinner } from "shared/ui/spinner";
 import { cn } from "shared/utils/cn";
 
+type ProofStatus = "verified" | "pending" | "failed";
+
 interface ProofCardProps {
   title: string;
   subtitle: string;
@@ -11,7 +13,25 @@ interface ProofCardProps {
   onGenerate?: () => void;
   className?: string;
   isLoading?: boolean;
+  loadingLabel?: string;
+  status?: ProofStatus;
+  txHash?: string;
 }
+
+const STATUS_LABEL: Record<ProofStatus, string> = {
+  verified: "Verified",
+  pending: "Pending",
+  failed: "Failed",
+};
+
+const STATUS_CLASS: Record<ProofStatus, string> = {
+  verified: "text-brand-orange",
+  pending: "text-base-black/60 dark:text-[#e7dfe1]/60",
+  failed: "text-red-500",
+};
+
+const shortHash = (hash: string) =>
+  hash.length > 12 ? `${hash.slice(0, 6)}…${hash.slice(-4)}` : hash;
 
 export const ProofCard = ({
   title,
@@ -20,6 +40,9 @@ export const ProofCard = ({
   onGenerate,
   className,
   isLoading,
+  loadingLabel,
+  status,
+  txHash,
 }: ProofCardProps) => {
   return (
     <div
@@ -43,14 +66,32 @@ export const ProofCard = ({
         <span className="font-inter text-base-black/50 text-xs font-medium dark:text-[#e7dfe1]/50">
           {subtitle}
         </span>
+        {status && (
+          <span
+            className={cn(
+              "font-inter mt-1 text-xs font-semibold uppercase",
+              STATUS_CLASS[status]
+            )}
+          >
+            {STATUS_LABEL[status]}
+            {txHash ? ` · ${shortHash(txHash)}` : ""}
+          </span>
+        )}
       </div>
 
       {/* Action */}
       {isLoading ? (
-        <Spinner />
+        <div className="flex items-center gap-2">
+          {loadingLabel && (
+            <span className="font-inter text-base-black/70 max-w-[160px] truncate text-xs font-medium dark:text-[#e7dfe1]/70">
+              {loadingLabel}
+            </span>
+          )}
+          <Spinner />
+        </div>
       ) : (
         <Button size="md" onClick={onGenerate}>
-          Generate
+          {status === "verified" ? "Re-verify" : "Generate"}
         </Button>
       )}
     </div>
