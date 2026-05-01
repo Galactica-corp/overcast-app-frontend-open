@@ -5,7 +5,11 @@ import type { AuthWitness } from "@aztec/stdlib/auth-witness";
 import { ProofCard } from "entities/proof";
 import { Layout } from "pages/ui/layout";
 import { Page } from "pages/ui/page";
-import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
+import {
+  hasAppManagedPXE,
+  isBrowserWalletConnector,
+  useAztecWallet,
+} from "shared/aztec/aztec-wallet";
 import { contractsConfig } from "shared/config/contracts";
 import { useRequiredContracts, useWriteContract } from "shared/contracts";
 import { useFeePayment } from "shared/store/feePayment";
@@ -303,7 +307,7 @@ export const ProofsPage = () => {
             requirementChecker: sanctionListAddress,
             disclosureContract: selectedDisclosureAddress,
             disclosureContext: DISCLOSURE_CONTEXT.toString(),
-          });
+          }, isBrowserWalletConnector(connector) ? "verified" : "pending");
         }
       } else {
         toast.show({
@@ -388,7 +392,7 @@ export const ProofsPage = () => {
             requirementChecker: ageCheckAddress,
             disclosureContract: selectedDisclosureAddress,
             disclosureContext: DISCLOSURE_CONTEXT.toString(),
-          });
+          }, isBrowserWalletConnector(connector) ? "verified" : "pending");
         }
       } else {
         toast.show({ title: result.error ?? "Failed to generate age proof" });
