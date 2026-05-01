@@ -1,12 +1,13 @@
 import { useCallback } from "react";
 
+import type { CaipAccount } from "@azguardwallet/types";
+import type { GetTxReceiptOp } from "shared/aztec/aztec-wallet/types/browserWallet";
+
 import {
   hasAppManagedPXE,
   isBrowserWalletConnector,
   useAztecWallet,
 } from "shared/aztec/aztec-wallet";
-import type { GetTxReceiptOp } from "shared/aztec/aztec-wallet/types/browserWallet";
-import type { CaipAccount } from "@azguardwallet/types";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
