@@ -54,14 +54,20 @@ const ConnectWalletStep = () => {
 
   console.log({ isConnected, isConnecting, connectors, status, error });
 
-  const handleEmbeddedWalletConnect = async () => {
-    await connect("embedded");
+  const connectWallet = (connectorId: string) => {
+    void connect(connectorId).catch(() => {
+      // Connection errors are stored in wallet state and reported by the wallet store.
+    });
   };
-  const handleConnectAztecWallet = async () => {
-    await connect("azguard");
+
+  const handleEmbeddedWalletConnect = () => {
+    connectWallet("embedded");
   };
-  const handleMetamaskConnectWallet = async () => {
-    await connect("metamask");
+  const handleConnectAztecWallet = () => {
+    connectWallet("azguard");
+  };
+  const handleMetamaskConnectWallet = () => {
+    connectWallet("metamask");
   };
 
   const loadingDescription =

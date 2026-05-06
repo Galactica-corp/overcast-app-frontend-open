@@ -18,6 +18,7 @@ import {
   type ContractType,
   type UseContractReturn,
 } from "shared/contract-registry";
+import { captureAppException } from "shared/sentry";
 import {
   useContractRegistryStatus,
   useContractRegistryStore,
@@ -150,6 +151,18 @@ export function useContractRegistration<K extends ContractName>(
               `[useContractRegistration:${String(name)}] ❌ Failed to create callable contract:`,
               err
             );
+            captureAppException(err, {
+              fingerprint: [
+                "contract_registration",
+                String(name),
+                "create_callable",
+              ],
+              tags: {
+                area: "contract_registration",
+                contractName: String(name),
+                phase: "create_callable",
+              },
+            });
             hasCreatedContract.current = false;
             setError(err instanceof Error ? err : new Error(String(err)));
           }
@@ -174,6 +187,18 @@ export function useContractRegistration<K extends ContractName>(
 
     if (currentStatus === "idle") {
       registry.register(name).catch((err) => {
+        captureAppException(err, {
+          fingerprint: [
+            "contract_registration",
+            String(name),
+            "auto_register",
+          ],
+          tags: {
+            area: "contract_registration",
+            contractName: String(name),
+            phase: "auto_register",
+          },
+        });
         setError(err instanceof Error ? err : new Error(String(err)));
       });
     }
@@ -207,6 +232,14 @@ export function useContractRegistration<K extends ContractName>(
       } catch (err) {
         const hydrationError =
           err instanceof Error ? err : new Error(String(err));
+        captureAppException(hydrationError, {
+          fingerprint: ["contract_registration", String(name), "hydrate"],
+          tags: {
+            area: "contract_registration",
+            contractName: String(name),
+            phase: "hydrate",
+          },
+        });
         setError(hydrationError);
         setStatus("error");
         setContract(null);
@@ -216,7 +249,7 @@ export function useContractRegistration<K extends ContractName>(
     return () => {
       cancelled = true;
     };
-  }, [account, createExternalWalletContractProxy, isBrowserWallet]);
+  }, [account, createExternalWalletContractProxy, isBrowserWallet, name]);
 
   const register = useCallback(async () => {
     setError(null);
@@ -230,6 +263,18 @@ export function useContractRegistration<K extends ContractName>(
       } catch (err) {
         const registrationError =
           err instanceof Error ? err : new Error(String(err));
+        captureAppException(registrationError, {
+          fingerprint: [
+            "contract_registration",
+            String(name),
+            "browser_register",
+          ],
+          tags: {
+            area: "contract_registration",
+            contractName: String(name),
+            phase: "browser_register",
+          },
+        });
         setError(registrationError);
         setStatus("error");
         throw registrationError;
@@ -246,6 +291,14 @@ export function useContractRegistration<K extends ContractName>(
     } catch (err) {
       const registrationError =
         err instanceof Error ? err : new Error(String(err));
+      captureAppException(registrationError, {
+        fingerprint: ["contract_registration", String(name), "register"],
+        tags: {
+          area: "contract_registration",
+          contractName: String(name),
+          phase: "register",
+        },
+      });
       setError(registrationError);
       throw registrationError;
     }

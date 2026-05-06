@@ -5,6 +5,8 @@ import type {
 } from "../../types/walletConnector";
 import type { WalletStore, WalletState } from "./types";
 
+import { captureAppException } from "shared/sentry";
+
 import { create } from "zustand";
 
 import { NetworkService } from "../../services/aztec/network";
@@ -112,6 +114,18 @@ export const useWalletStore = create<WalletStore>((set, get) => ({
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Failed to connect to wallet";
+      captureAppException(err, {
+        extra: {
+          connectorLabel: connector.label,
+        },
+        fingerprint: ["wallet", "connect", connector.type],
+        tags: {
+          area: "wallet",
+          connectorId,
+          phase: "connect",
+          walletType: connector.type,
+        },
+      });
       set({
         status: "disconnected",
         error: message,
@@ -221,6 +235,18 @@ export const useWalletStore = create<WalletStore>((set, get) => ({
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Failed to connect to network";
+      captureAppException(error, {
+        extra: {
+          nodeUrl: currentConfig.nodeUrl,
+        },
+        fingerprint: ["wallet", "network_check", currentConfig.name],
+        level: "warning",
+        tags: {
+          area: "wallet",
+          network: currentConfig.name,
+          phase: "network_check",
+        },
+      });
       set({ networkStatus: "error", networkError: message });
     }
   },

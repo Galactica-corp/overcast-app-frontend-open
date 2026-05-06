@@ -3,6 +3,7 @@ import { useMemo, useEffect, useSyncExternalStore } from "react";
 import type { ContractName, ContractStatus } from "shared/contract-registry";
 
 import { useAztecWallet, WalletType } from "shared/aztec/aztec-wallet";
+import { captureAppException } from "shared/sentry";
 
 import { useContractRegistry } from "../context/useContractRegistry";
 
@@ -85,6 +86,16 @@ export function useRequiredContracts<T extends readonly ContractName[]>(
 
     registerMany([...contractNames]).catch((err) => {
       console.error("[useRequiredContracts] Registration failed:", err);
+      captureAppException(err, {
+        extra: {
+          contractNames,
+        },
+        fingerprint: ["contract_registry", "required_contracts"],
+        tags: {
+          area: "contract_registry",
+          phase: "required_contracts",
+        },
+      });
     });
   }, [contractNames, registerMany, registryStatus, serializedStatuses]);
 
