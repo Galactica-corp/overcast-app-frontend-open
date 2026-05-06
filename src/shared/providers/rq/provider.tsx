@@ -9,12 +9,20 @@ import {
   QueryClientProvider,
 } from "@tanstack/react-query";
 
+const getTelemetryKeyRoot = (key: unknown): string | undefined => {
+  if (Array.isArray(key)) {
+    return typeof key[0] === "string" ? key[0] : undefined;
+  }
+
+  return typeof key === "string" ? key : undefined;
+};
+
 const client = new QueryClient({
   mutationCache: new MutationCache({
     onError: (error, _variables, _context, mutation) => {
       captureAppException(error, {
         extra: {
-          mutationKey: mutation.options.mutationKey,
+          mutationKeyRoot: getTelemetryKeyRoot(mutation.options.mutationKey),
         },
         tags: {
           area: "react_query",
@@ -28,7 +36,7 @@ const client = new QueryClient({
       captureAppException(error, {
         extra: {
           queryHash: query.queryHash,
-          queryKey: query.queryKey,
+          queryKeyRoot: getTelemetryKeyRoot(query.queryKey),
         },
         tags: {
           area: "react_query",
