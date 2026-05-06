@@ -15,6 +15,7 @@ import {
   ContractRegistry,
   getContractsForConfig,
 } from "shared/contract-registry";
+import { captureAppException } from "shared/sentry";
 import { useContractRegistryStore } from "shared/store/contractRegistry";
 import { toast } from "shared/ui/toast";
 
@@ -116,6 +117,18 @@ export const ContractRegistryInitializer = ({
       } catch (err) {
         const registrationError =
           err instanceof Error ? err : new Error(String(err));
+        captureAppException(registrationError, {
+          extra: {
+            contracts: initialContracts,
+            network: currentConfig.name,
+          },
+          fingerprint: ["contract_registry", "initialize", currentConfig.name],
+          tags: {
+            area: "contract_registry",
+            network: currentConfig.name,
+            phase: "initialize",
+          },
+        });
         setError(registrationError);
         setStatus("error");
       } finally {

@@ -15,6 +15,7 @@ import {
 } from "shared/aztec/aztec-wallet";
 import { createFeePaymentMethod } from "shared/aztec/aztec-wallet/services/aztec/feePayment";
 import { waitForBrowserWalletReceipt } from "shared/aztec/aztec-wallet/utils/txReceipt";
+import { captureAppException } from "shared/sentry";
 import { DEFAULT_FEE_PAYMENT_METHOD } from "shared/store/feePayment";
 
 import { AztecAddress } from "@aztec/aztec.js/addresses";
@@ -113,6 +114,7 @@ export const useWriteContract = (options: UseWriteContractOptions = {}) => {
         authWitnesses,
       } = params;
       const artifact = contract.artifact;
+      const functionNameLabel = String(functionName);
 
       if (!connector || !account) {
         return { success: false, error: "Wallet not connected" };
@@ -138,6 +140,23 @@ export const useWriteContract = (options: UseWriteContractOptions = {}) => {
           if (response.status !== "success") {
             const errorMsg = response.error ?? "Transaction failed";
             setError(errorMsg);
+            captureAppException(new Error(errorMsg), {
+              extra: {
+                contractAddress: address,
+              },
+              fingerprint: [
+                "contract_write",
+                functionNameLabel,
+                "wallet_response",
+              ],
+              level: "warning",
+              tags: {
+                area: "contract_write",
+                functionName: functionNameLabel,
+                phase: "wallet_response",
+                walletType: connector.type,
+              },
+            });
             return { success: false, error: errorMsg };
           }
 
@@ -160,6 +179,20 @@ export const useWriteContract = (options: UseWriteContractOptions = {}) => {
 
           if (receiptResult.success === false) {
             setError(receiptResult.error);
+            captureAppException(new Error(receiptResult.error), {
+              extra: {
+                contractAddress: address,
+                txHash: response.txHash,
+              },
+              fingerprint: ["contract_write", functionNameLabel, "receipt"],
+              level: "warning",
+              tags: {
+                area: "contract_write",
+                functionName: functionNameLabel,
+                phase: "receipt",
+                walletType: connector.type,
+              },
+            });
             return {
               success: false,
               error: receiptResult.error,
@@ -180,6 +213,15 @@ export const useWriteContract = (options: UseWriteContractOptions = {}) => {
           if (!wallet) {
             const errorMsg = "Wallet instance not available";
             setError(errorMsg);
+            captureAppException(new Error(errorMsg), {
+              fingerprint: ["contract_write", functionNameLabel, "wallet"],
+              tags: {
+                area: "contract_write",
+                functionName: functionNameLabel,
+                phase: "wallet",
+                walletType: connector.type,
+              },
+            });
             return { success: false, error: errorMsg };
           }
 
@@ -210,17 +252,32 @@ export const useWriteContract = (options: UseWriteContractOptions = {}) => {
           ).sort();
 
           if (!method) {
-            const errorMsg = `Method ${String(functionName)} not found on contract`;
+            const errorMsg = `Method ${functionNameLabel} not found on contract`;
             setError(errorMsg);
+            captureAppException(new Error(errorMsg), {
+              extra: {
+                availableMethods,
+                contractAddress: address,
+              },
+              fingerprint: [
+                "contract_write",
+                functionNameLabel,
+                "method_not_found",
+              ],
+              tags: {
+                area: "contract_write",
+                functionName: functionNameLabel,
+                phase: "method",
+                walletType: connector.type,
+              },
+            });
             return { success: false, error: errorMsg };
           }
 
           const tx = method(...(args as unknown[]));
 
           // Simulate first to catch revert reasons before sending
-          console.log(
-            `[useWriteContract] Simulating ${String(functionName)}...`
-          );
+          console.log(`[useWriteContract] Simulating ${functionNameLabel}...`);
           try {
             const simulateOpts: {
               from: ReturnType<typeof account.getAddress>;
@@ -241,17 +298,33 @@ export const useWriteContract = (options: UseWriteContractOptions = {}) => {
             const simErrorMsg =
               simErr instanceof Error ? simErr.message : "Simulation failed";
             console.error(
-              `[useWriteContract] Simulation failed for ${String(functionName)}:`,
+              `[useWriteContract] Simulation failed for ${functionNameLabel}:`,
               simErr
             );
             console.error("[useWriteContract] Debug context:", {
               contractAddress: address,
-              functionName: String(functionName),
+              functionName: functionNameLabel,
               availableMethods,
               from: account.getAddress().toString(),
               authWitnessCount: authWitnesses?.length ?? 0,
             });
             setError(simErrorMsg);
+            captureAppException(simErr, {
+              extra: {
+                authWitnessCount: authWitnesses?.length ?? 0,
+                availableMethods,
+                contractAddress: address,
+                feePaymentMethod,
+              },
+              fingerprint: ["contract_write", functionNameLabel, "simulation"],
+              level: "warning",
+              tags: {
+                area: "contract_write",
+                functionName: functionNameLabel,
+                phase: "simulation",
+                walletType: connector.type,
+              },
+            });
             return {
               success: false,
               error: `Simulation failed: ${simErrorMsg}`,
@@ -274,10 +347,32 @@ export const useWriteContract = (options: UseWriteContractOptions = {}) => {
 
         const errorMsg = "Unknown wallet type";
         setError(errorMsg);
+        captureAppException(new Error(errorMsg), {
+          fingerprint: ["contract_write", functionNameLabel, "wallet_type"],
+          tags: {
+            area: "contract_write",
+            functionName: functionNameLabel,
+            phase: "wallet_type",
+          },
+        });
         return { success: false, error: errorMsg };
       } catch (err) {
         const errorMsg = err instanceof Error ? err.message : "Unknown error";
         setError(errorMsg);
+        captureAppException(err, {
+          extra: {
+            authWitnessCount: authWitnesses?.length ?? 0,
+            contractAddress: address,
+            feePaymentMethod,
+          },
+          fingerprint: ["contract_write", functionNameLabel, "execute"],
+          tags: {
+            area: "contract_write",
+            functionName: functionNameLabel,
+            phase: "execute",
+            walletType: connector.type,
+          },
+        });
         return { success: false, error: errorMsg };
       } finally {
         setIsPending(false);

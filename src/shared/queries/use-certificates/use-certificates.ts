@@ -9,6 +9,7 @@ import { hasAppManagedPXE, useAztecWallet } from "shared/aztec/aztec-wallet";
 import { SharedPXEService } from "shared/aztec/aztec-wallet/services/aztec";
 import { queuePxeCall } from "shared/aztec/aztec-wallet/utils/pxeQueue";
 import { contractsConfig } from "shared/config/contracts";
+import { captureAppException } from "shared/sentry";
 
 import { AztecAddress } from "@aztec/aztec.js/addresses";
 import { Contract } from "@aztec/aztec.js/contracts";
@@ -226,6 +227,14 @@ export const useCertificates = (
             "[useCertificates] Failed to sync guardian whitelist senders",
             senderSyncError
           );
+          captureAppException(senderSyncError, {
+            fingerprint: ["certificates", "sync_guardians"],
+            level: "warning",
+            tags: {
+              area: "certificates",
+              phase: "sync_guardians",
+            },
+          });
         }
 
         setPhase("fetching");

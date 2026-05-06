@@ -1,9 +1,18 @@
+import { sentryVitePlugin } from "@sentry/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig } from "vite";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 import svgr from "vite-plugin-svgr";
+
+import { SENTRY_APPLICATION_KEY } from "./src/shared/sentry/constants";
+
+const hasSentryUploadConfig = Boolean(
+  process.env.SENTRY_AUTH_TOKEN &&
+    process.env.SENTRY_ORG &&
+    process.env.SENTRY_PROJECT
+);
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -18,11 +27,39 @@ export default defineConfig({
       gzipSize: true,
       brotliSize: true,
     }),
+    sentryVitePlugin({
+      applicationKey: SENTRY_APPLICATION_KEY,
+      authToken: process.env.SENTRY_AUTH_TOKEN,
+      org: process.env.SENTRY_ORG,
+      project: process.env.SENTRY_PROJECT,
+      release: {
+        create: hasSentryUploadConfig,
+        deploy: false,
+        finalize: hasSentryUploadConfig,
+        inject: true,
+        setCommits: hasSentryUploadConfig
+          ? {
+              auto: true,
+              ignoreEmpty: true,
+              ignoreMissing: true,
+            }
+          : false,
+      },
+      silent: !hasSentryUploadConfig,
+      sourcemaps: {
+        disable: hasSentryUploadConfig ? false : true,
+        filesToDeleteAfterUpload: hasSentryUploadConfig
+          ? ["./dist/**/*.map"]
+          : undefined,
+      },
+      telemetry: false,
+    }),
   ],
   resolve: {
     tsconfigPaths: true,
   },
   build: {
+    sourcemap: hasSentryUploadConfig ? "hidden" : false,
     rollupOptions: {
       output: {
         manualChunks: (id) => {

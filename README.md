@@ -60,6 +60,12 @@ Build the application for production:
 pnpm build
 ```
 
+### Error Monitoring
+
+Sentry is enabled in production builds when `VITE_SENTRY_DSN` is set. Source
+maps are generated, uploaded, and removed from `dist` when `SENTRY_AUTH_TOKEN`,
+`SENTRY_ORG`, and `SENTRY_PROJECT` are available at build time.
+
 ### Linting & Type Checking
 
 ```bash

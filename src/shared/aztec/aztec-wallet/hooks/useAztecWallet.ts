@@ -4,6 +4,8 @@ import type { AztecNetwork } from "../config/networks/constants";
 import type { StoreNetworkPreset } from "../types";
 import type { Hex } from "viem";
 
+import { captureAppException } from "shared/sentry";
+
 import { useShallow } from "zustand/react/shallow";
 
 import { useAztecWalletContext } from "../providers/context";
@@ -310,6 +312,16 @@ export function useAztecWallet() {
       } catch (err) {
         const message =
           err instanceof Error ? err.message : "Failed to connect";
+        captureAppException(err, {
+          extra: {
+            rdns,
+          },
+          fingerprint: ["wallet", "evm_signer_connect"],
+          tags: {
+            area: "wallet",
+            phase: "evm_signer_connect",
+          },
+        });
         getEVMStore().setError(message);
         return undefined;
       } finally {

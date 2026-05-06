@@ -12,6 +12,7 @@ import {
   isEmbeddedConnector,
   useAztecWallet,
 } from "shared/aztec/aztec-wallet";
+import { captureAppException } from "shared/sentry";
 
 import { AztecAddress } from "@aztec/aztec.js/addresses";
 import { Contract, type ContractBase } from "@aztec/aztec.js/contracts";
@@ -80,6 +81,7 @@ export const useReadContract = () => {
     ): Promise<ReadContractResult<TResult>> => {
       const { contract, address, functionName, args } = params;
       const artifact = contract.artifact;
+      const functionNameLabel = String(functionName);
 
       if (!connector || !account) {
         return { success: false, error: "Wallet not connected" };
@@ -95,6 +97,15 @@ export const useReadContract = () => {
           if (!selectedAccount) {
             const errorMsg = "Browser wallet account not selected";
             setError(errorMsg);
+            captureAppException(new Error(errorMsg), {
+              fingerprint: ["contract_read", functionNameLabel, "account"],
+              tags: {
+                area: "contract_read",
+                functionName: functionNameLabel,
+                phase: "account",
+                walletType: connector.type,
+              },
+            });
             return { success: false, error: errorMsg };
           }
 
@@ -119,6 +130,23 @@ export const useReadContract = () => {
                 ? result.error
                 : "Simulation failed";
             setError(errorMsg);
+            captureAppException(new Error(errorMsg), {
+              extra: {
+                contractAddress: address,
+              },
+              fingerprint: [
+                "contract_read",
+                functionNameLabel,
+                "wallet_response",
+              ],
+              level: "warning",
+              tags: {
+                area: "contract_read",
+                functionName: functionNameLabel,
+                phase: "wallet_response",
+                walletType: connector.type,
+              },
+            });
             return { success: false, error: errorMsg };
           }
 
@@ -134,6 +162,15 @@ export const useReadContract = () => {
           if (!wallet) {
             const errorMsg = "Wallet instance not available";
             setError(errorMsg);
+            captureAppException(new Error(errorMsg), {
+              fingerprint: ["contract_read", functionNameLabel, "wallet"],
+              tags: {
+                area: "contract_read",
+                functionName: functionNameLabel,
+                phase: "wallet",
+                walletType: connector.type,
+              },
+            });
             return { success: false, error: errorMsg };
           }
 
@@ -142,8 +179,24 @@ export const useReadContract = () => {
 
           const method = getContractMethod(contract, String(functionName));
           if (!method) {
-            const errorMsg = `Method ${String(functionName)} not found on contract`;
+            const errorMsg = `Method ${functionNameLabel} not found on contract`;
             setError(errorMsg);
+            captureAppException(new Error(errorMsg), {
+              extra: {
+                contractAddress: address,
+              },
+              fingerprint: [
+                "contract_read",
+                functionNameLabel,
+                "method_not_found",
+              ],
+              tags: {
+                area: "contract_read",
+                functionName: functionNameLabel,
+                phase: "method",
+                walletType: connector.type,
+              },
+            });
             return { success: false, error: errorMsg };
           }
 
@@ -160,10 +213,30 @@ export const useReadContract = () => {
 
         const errorMsg = "Unknown wallet type";
         setError(errorMsg);
+        captureAppException(new Error(errorMsg), {
+          fingerprint: ["contract_read", functionNameLabel, "wallet_type"],
+          tags: {
+            area: "contract_read",
+            functionName: functionNameLabel,
+            phase: "wallet_type",
+          },
+        });
         return { success: false, error: errorMsg };
       } catch (err) {
         const errorMsg = err instanceof Error ? err.message : "Unknown error";
         setError(errorMsg);
+        captureAppException(err, {
+          extra: {
+            contractAddress: address,
+          },
+          fingerprint: ["contract_read", functionNameLabel, "execute"],
+          tags: {
+            area: "contract_read",
+            functionName: functionNameLabel,
+            phase: "execute",
+            walletType: connector.type,
+          },
+        });
         return { success: false, error: errorMsg };
       } finally {
         setIsPending(false);

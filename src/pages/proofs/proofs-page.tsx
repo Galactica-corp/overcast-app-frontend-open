@@ -12,6 +12,7 @@ import {
 } from "shared/aztec/aztec-wallet";
 import { contractsConfig } from "shared/config/contracts";
 import { useRequiredContracts, useWriteContract } from "shared/contracts";
+import { captureAppException } from "shared/sentry";
 import { useFeePayment } from "shared/store/feePayment";
 import { useStoredProofHint } from "shared/store/proofHint";
 import { toast } from "shared/ui/toast";
@@ -316,6 +317,14 @@ export const ProofsPage = () => {
       }
     } catch (error) {
       console.error(error);
+      captureAppException(error, {
+        fingerprint: ["proofs", "sanction_list", "generate"],
+        tags: {
+          area: "proofs",
+          phase: phases.sanctionList ?? "generate",
+          proof: SANCTION_LIST_PROOF_NAME,
+        },
+      });
       toast.show({
         title: error instanceof Error ? error.message : "Unknown error",
       });
@@ -399,6 +408,14 @@ export const ProofsPage = () => {
       }
     } catch (error) {
       console.error(error);
+      captureAppException(error, {
+        fingerprint: ["proofs", "age_check", "generate"],
+        tags: {
+          area: "proofs",
+          phase: phases.ageCheck ?? "generate",
+          proof: AGE_CHECK_PROOF_NAME,
+        },
+      });
       toast.show({
         title: error instanceof Error ? error.message : "Unknown error",
       });
