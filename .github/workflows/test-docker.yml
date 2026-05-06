@@ -1,0 +1,12 @@
+on:
+  pull_request:
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docker Test
+        run: docker build --target test .
+
+# yaml-language-server: $schema=https://github.com/SchemaStore/schemastore/raw/refs/heads/master/src/schemas/json/github-workflow.json
