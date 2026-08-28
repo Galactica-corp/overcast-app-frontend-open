@@ -102,12 +102,14 @@ export const SelectNetwork = ({ onContinue }: SelectNetworkProps) => {
           <span className="text-brand-orange">Privacy is the new trust.</span>
         </p>
 
-        <img
-          src={screenshot}
-          alt=""
-          className="mt-auto w-[1058px] max-w-none shrink-0"
-          aria-hidden
-        />
+        <div className="relative mt-auto w-full grow">
+          <img
+            src={screenshot}
+            alt=""
+            className="absolute bottom-0 left-0 w-[1058px] max-w-none"
+            aria-hidden
+          />
+        </div>
       </div>
     </div>
   );
