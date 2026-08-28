@@ -1,53 +1,19 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-  type PropsWithChildren,
-} from "react";
-
-import { useLocalStorage } from "usehooks-ts";
+import { useEffect, useMemo, type PropsWithChildren } from "react";
 
 import { ThemeContext, type ThemeType } from "./theme";
 
-const themeKey = "thearch-theme";
-
-const getAutoTheme = () => {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-};
+// The light theme is disabled for now — the app is shipped dark-only, so the
+// theme is locked instead of being read from local storage or the OS setting.
+const FORCED_THEME: ThemeType = "dark";
 
 export const Provider = ({ children }: PropsWithChildren) => {
-  const [lsTheme, set] = useLocalStorage<ThemeType>(themeKey, "auto");
-
-  const [theme, setThemeState] = useState(() => {
-    if (lsTheme === "auto") {
-      return getAutoTheme();
-    }
-
-    return lsTheme;
-  });
-
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, [theme]);
-
-  const setTheme = useCallback(
-    (theme: ThemeType) => {
-      set(theme);
-      if (theme === "auto") {
-        setThemeState(getAutoTheme());
-        return;
-      }
-      setThemeState(theme);
-    },
-    [set]
-  );
+    document.documentElement.classList.add("dark");
+  }, []);
 
   const value = useMemo(() => {
-    return { theme: theme as ThemeType, setTheme };
-  }, [theme, setTheme]);
+    return { theme: FORCED_THEME };
+  }, []);
 
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

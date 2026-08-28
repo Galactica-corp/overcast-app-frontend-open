@@ -5,12 +5,12 @@ import { Footer } from "pages/ui/layout";
 import Logo from "shared/assets/svgs/logo-gradient.svg?react";
 import { useAztecWallet } from "shared/aztec/aztec-wallet";
 import { useNetworkOptions } from "shared/aztec/aztec-wallet/store/network";
-import { useTheme } from "shared/providers/theme";
 
 import { BookCheck, FlaskConical, Rocket } from "lucide-react";
 
-const lightScreenshot = "/connect-page-bg-light.png";
-const darkScreenshot = "/connect-page-bg-dark.png";
+import { ResourceLinks } from "./resource-links";
+
+const screenshot = "/connect-page-bg-dark.png";
 
 interface SelectNetworkProps {
   onContinue: () => void;
@@ -18,7 +18,6 @@ interface SelectNetworkProps {
 
 export const SelectNetwork = ({ onContinue }: SelectNetworkProps) => {
   const { config, switchNetwork } = useAztecWallet();
-  const { theme } = useTheme();
 
   const networkOptions = useNetworkOptions(
     config.networks.map((n) => ({ aztecNetwork: n.name, nodeUrl: n.nodeUrl }))
@@ -88,6 +87,8 @@ export const SelectNetwork = ({ onContinue }: SelectNetworkProps) => {
                 );
               })}
             </div>
+
+            <ResourceLinks />
           </div>
         </div>
 
@@ -101,14 +102,12 @@ export const SelectNetwork = ({ onContinue }: SelectNetworkProps) => {
           <span className="text-brand-orange">Privacy is the new trust.</span>
         </p>
 
-        <div className="relative mt-auto h-auto w-full grow">
-          <img
-            src={theme === "light" ? lightScreenshot : darkScreenshot}
-            alt=""
-            className="absolute right-0 bottom-0 size-full object-contain mix-blend-lighten"
-            aria-hidden
-          />
-        </div>
+        <img
+          src={screenshot}
+          alt=""
+          className="mt-auto w-[1058px] max-w-none shrink-0"
+          aria-hidden
+        />
       </div>
     </div>
   );

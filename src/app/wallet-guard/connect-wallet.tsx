@@ -5,12 +5,11 @@ import { Footer } from "pages/ui/layout";
 import Logo from "shared/assets/svgs/logo-gradient.svg?react";
 import WalletIcon from "shared/assets/svgs/wallet.svg?react";
 import { useAztecWallet } from "shared/aztec/aztec-wallet";
-import { useTheme } from "shared/providers/theme";
 
+import { ResourceLinks } from "./resource-links";
 import { SelectNetwork } from "./select-network";
 
-const lightScreenshot = "/connect-page-bg-light.png";
-const darkScreenshot = "/connect-page-bg-dark.png";
+const screenshot = "/connect-page-bg-dark.png";
 
 const WALLETS = [
   {
@@ -41,7 +40,6 @@ export const ConnectWallet = () => {
 };
 
 const ConnectWalletStep = () => {
-  const { theme } = useTheme();
   const {
     connect,
     isConnected,
@@ -129,6 +127,8 @@ const ConnectWalletStep = () => {
                 Create wallet
               </button>
             </div>
+
+            <ResourceLinks />
           </div>
         </div>
 
@@ -143,14 +143,12 @@ const ConnectWalletStep = () => {
           <span className="text-brand-orange">Privacy is the new trust.</span>
         </p>
 
-        <div className="relative mt-auto h-auto w-full grow">
-          <img
-            src={theme === "light" ? lightScreenshot : darkScreenshot}
-            alt=""
-            className="absolute right-0 bottom-0 size-full object-contain mix-blend-lighten"
-            aria-hidden
-          />
-        </div>
+        <img
+          src={screenshot}
+          alt=""
+          className="mt-auto w-[1058px] max-w-none shrink-0"
+          aria-hidden
+        />
       </div>
     </div>
   );

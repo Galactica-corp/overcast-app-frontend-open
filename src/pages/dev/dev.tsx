@@ -2,7 +2,6 @@ import { CertificateCard } from "entities/certificate";
 import { GuardianCard } from "entities/guardian";
 import { ProofCard } from "entities/proof";
 import { Layout } from "pages/ui/layout";
-import { ThemeSwitcher } from "shared/providers/theme";
 import { Button } from "shared/ui/button";
 import { Select } from "shared/ui/select";
 import { toast } from "shared/ui/toast";
@@ -32,10 +31,6 @@ export const Dev = () => {
         <Button size="sm">Get Certificate</Button>
         <Button size="md">Get Certificate</Button>
         <Button size="lg">Get Certificate</Button>
-      </div>
-
-      <div>
-        <ThemeSwitcher />
       </div>
 
       <div className="flex items-center gap-3">

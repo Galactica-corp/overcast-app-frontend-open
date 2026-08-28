@@ -1,4 +1,3 @@
-import { ThemeSwitcher } from "shared/providers/theme";
 import { cn } from "shared/utils/cn";
 
 type Props = {
@@ -15,7 +14,6 @@ export const Footer = (props: Props) => {
       <p className="text-sm text-gray-600 opacity-30 select-none dark:opacity-100">
         © Overcast 2026
       </p>
-      <ThemeSwitcher />
       {withLink && (
         <a
           className="text-sm text-gray-600 opacity-30 transition-colors hover:brightness-125 dark:opacity-100"

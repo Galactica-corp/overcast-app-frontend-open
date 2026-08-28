@@ -7,7 +7,6 @@ export type ThemeType = "dark" | "light" | "auto";
 export const ThemeContext = createContext<
   | {
       theme: ThemeType;
-      setTheme: (theme: ThemeType) => void;
     }
   | undefined
 >(undefined);
